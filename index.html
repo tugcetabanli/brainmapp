@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BrainmApp</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="favicon-180.png">
 <meta name="claude:search" content="BrainmApp is a dark, animated website for a brain-connectivity research prototype. It explains why structural and functional connectivity should be read together, shows two brain biotypes as infographics, and lets a visitor upload two connectivity matrices to see a biotype, confidence, network profile and a hypothesis-based treatment pathway. Glowing brain-network animations in blue and violet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -31,7 +33,7 @@ a{color:var(--b1)}
 nav{position:sticky;top:0;z-index:20;background:rgba(7,9,13,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
 nav .in{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:10px max(5vw,16px)}
 .logo{font:700 21px "Space Grotesk",sans-serif;margin-right:auto;display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
-.logo svg{width:26px;height:26px}.logo b{color:var(--b1)}
+.logo img{width:38px;height:38px;display:block;filter:drop-shadow(0 0 6px rgba(61,195,144,.35))}.logo b{background:linear-gradient(90deg,#2ebfb3,#4ade6b);-webkit-background-clip:text;background-clip:text;color:transparent}
 nav a.l{color:var(--mut);text-decoration:none;font-size:15px}nav a.l:hover{color:var(--ink)}
 .cta{display:inline-flex;align-items:center;gap:10px;font:600 16px Inter,sans-serif;min-height:48px;padding:0 24px;border-radius:99px;border:0;background:linear-gradient(90deg,var(--b1),var(--b2));color:#060912;cursor:pointer;text-decoration:none;box-shadow:0 0 28px rgba(110,140,255,.45);transition:transform .2s,box-shadow .2s}
 .cta:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(140,140,255,.7)}
@@ -306,7 +308,7 @@ details p{color:var(--mut);margin:10px 0 0;font-size:15px}
 </head>
 <body>
 <nav><div class="in">
-  <a class="logo" href="#home"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="none" stroke="#3ea6ff" stroke-width="1.5"/><path d="M5 15 Q9 7 13 13 T21 11" fill="none" stroke="#b57bff" stroke-width="2" stroke-linecap="round"/><circle cx="13" cy="13" r="2.4" fill="#ff4d5e"/></svg><span>Brainm<b>App</b></span></a>
+  <a class="logo" href="#home"><img src="logo-mark.png" alt="" width="38" height="38"><span>Brain<b>mApp</b></span></a>
   <a class="l" href="#scans">fMRI &amp; DTI</a><a class="l" href="#why">Why both</a><a class="l" href="#biotypes">Biotypes</a><a class="l" href="#how">How it works</a><a class="l" href="#vision">Vision</a>
   <a class="cta sm" href="#assess">Start assessment</a>
 </div></nav>

@@ -254,6 +254,51 @@ details p{color:var(--mut);margin:10px 0 0;font-size:15px}
 .cwrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s}
 .cwrap.open{grid-template-rows:1fr}
 .cwrap>div{overflow:hidden}
+/* scans explainer */
+.sx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:32px}
+.sxp{border:1px solid var(--rule);border-radius:16px;padding:20px;background:linear-gradient(160deg,rgba(181,123,255,.10),transparent 60%);display:flex;flex-direction:column}
+.sxp.d{background:linear-gradient(160deg,rgba(62,166,255,.10),transparent 60%)}
+.sxp canvas{width:100%;height:270px;display:block;border-radius:12px;background:#05070a;border:1px solid var(--rule)}
+.sxk{display:inline-block;font:600 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--lil);margin-bottom:6px}
+.sxp.d .sxk{color:var(--mut)}
+.sxp h3{font-size:26px;font-weight:700;margin-bottom:10px}
+.sxp p{color:var(--ink);opacity:.92;font-size:15.5px}
+.sxp p b{color:var(--lil)}.sxp.d p b{color:var(--mut)}
+.stp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.stp>*{border:1px solid var(--rule);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--mut);background:none;text-align:left;font-family:Inter,sans-serif;transition:border-color .3s,background .3s,color .3s}
+.stp>* i{display:block;font:700 18px "Space Grotesk",sans-serif;font-style:normal;color:var(--ink);opacity:.55}
+.stp>.on{border-color:var(--b2);background:rgba(181,123,255,.16);color:var(--ink)}
+.stp>.on i{opacity:1}
+.sxp.d .stp>*{cursor:pointer}.sxp.d .stp>.on{border-color:var(--b1);background:rgba(62,166,255,.16)}
+.stp>button:focus-visible,.mod:focus-visible,.sxb:focus-visible{outline:3px solid var(--me);outline-offset:2px}
+.sxb{align-self:flex-start;margin-top:auto;border:1px solid var(--b2);background:rgba(181,123,255,.12);color:var(--ink);border-radius:99px;min-height:40px;padding:0 18px;font:600 14px Inter,sans-serif;cursor:pointer}
+.sxb:hover{background:rgba(181,123,255,.25)}
+.mods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:44px}
+.mod{border:1px solid var(--rule);border-radius:14px;padding:14px;background:var(--pan);color:var(--ink);text-align:left;cursor:pointer;font-family:Inter,sans-serif;transition:border-color .25s,transform .25s,box-shadow .25s}
+.mod svg{width:100%;height:78px;display:block;margin-bottom:8px}
+.mod b{display:block;font:700 19px "Space Grotesk",sans-serif}
+.mod small{color:var(--mut);font-size:13px}
+.mod:hover{transform:translateY(-3px)}
+.mod.on{border-color:var(--c,var(--b1));box-shadow:0 0 26px color-mix(in srgb,var(--c,#3ea6ff) 35%,transparent)}
+.mod .use{display:inline-block;margin-top:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:2px 8px;border:1px solid var(--rule);color:var(--grey)}
+.mod .use.y{border-color:var(--c);color:var(--ink)}
+.cmpx{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.cmpx>div{border:1px solid var(--rule);border-radius:16px;padding:18px;background:var(--pan)}
+#resSvg{width:100%;height:auto;display:block}
+#resSvg .bub{cursor:pointer;transition:opacity .25s}
+#resSvg text{font-family:Inter,sans-serif}
+.mdet h3{font-size:24px;font-weight:700;margin-bottom:4px}
+.mdet .one{color:var(--mut);margin-bottom:14px}
+.mt{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.mt span{color:var(--mut)}
+.mt div{height:10px;border-radius:99px;background:#1a202a;overflow:hidden}
+.mt i{display:block;height:100%;border-radius:99px;background:var(--c,#3ea6ff);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.facts{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.facts li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;font-size:14.5px;border-top:1px solid var(--rule);padding-top:8px}
+.facts li>span{color:var(--mut)}
+.sxnote{color:var(--grey);font-size:13px;margin-top:14px}
+@media(max-width:900px){.sx,.cmpx{grid-template-columns:minmax(0,1fr)}.mods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.stp{grid-template-columns:minmax(0,1fr)}.sxp canvas{height:240px}.mt{grid-template-columns:7.5em minmax(0,1fr)}.facts li{grid-template-columns:minmax(0,1fr);gap:2px}}
 @media(max-width:900px){.steps2{grid-template-columns:minmax(0,1fr)}.mon,.two,.bts{grid-template-columns:minmax(0,1fr)}.steps,.bens,.vis{grid-template-columns:repeat(2,minmax(0,1fr))}.tx{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.st2{grid-template-columns:minmax(0,1fr)}.road{grid-template-columns:minmax(0,1fr)}.road::before{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps,.bens,.vis,.opts{grid-template-columns:minmax(0,1fr)}.screen{height:330px}.card .top{grid-template-columns:minmax(0,1fr) 110px}.card canvas{width:110px;height:130px}.drop{grid-template-columns:minmax(0,1fr)}.wait{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:7.5em minmax(0,1fr) 3em;font-size:14px}.row>:nth-child(4){display:none}.why{grid-template-columns:7.5em minmax(0,1fr)}.why-h{margin-left:8em}.prof{grid-template-columns:7em minmax(0,1fr)}.opt.act{transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -262,7 +307,7 @@ details p{color:var(--mut);margin:10px 0 0;font-size:15px}
 <body>
 <nav><div class="in">
   <a class="logo" href="#home"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="none" stroke="#3ea6ff" stroke-width="1.5"/><path d="M5 15 Q9 7 13 13 T21 11" fill="none" stroke="#b57bff" stroke-width="2" stroke-linecap="round"/><circle cx="13" cy="13" r="2.4" fill="#ff4d5e"/></svg><span>Brainm<b>App</b></span></a>
-  <a class="l" href="#why">Why both</a><a class="l" href="#biotypes">Biotypes</a><a class="l" href="#how">How it works</a><a class="l" href="#vision">Vision</a>
+  <a class="l" href="#scans">fMRI &amp; DTI</a><a class="l" href="#why">Why both</a><a class="l" href="#biotypes">Biotypes</a><a class="l" href="#how">How it works</a><a class="l" href="#vision">Vision</a>
   <a class="cta sm" href="#assess">Start assessment</a>
 </div></nav>
 
@@ -284,6 +329,50 @@ details p{color:var(--mut);margin:10px 0 0;font-size:15px}
     </div>
   </div>
 </section>
+
+<section class="band" id="scans"><div class="in">
+  <h2>What are <span class="grad">fMRI</span> and <span class="grad">DTI</span>?</h2>
+  <p class="sub">BrainmApp reads two kinds of MRI scan from the same brain. One maps the wiring, the other watches the activity. Here is what each one sees, and how they compare with a standard MRI and EEG.</p>
+  <div class="sx">
+    <article class="sxp d">
+      <span class="sxk">Diffusion tensor imaging</span>
+      <h3>DTI: mapping the roads</h3>
+      <canvas id="dtiCv" role="img" aria-label="Animation: water molecules diffusing freely, then along a nerve fibre, then reconstructed white-matter tracts"></canvas>
+      <div class="stp" id="dtiStp">
+        <button type="button" class="on" data-k="0"><i>1</i>Water moves freely</button>
+        <button type="button" data-k="1"><i>2</i>Fibres guide it</button>
+        <button type="button" data-k="2"><i>3</i>Tracts appear</button>
+      </div>
+      <p>The scanner tracks how <b>water molecules diffuse</b>. In open fluid they spread evenly in every direction. Inside white matter, nerve fibres act like pipes, so water moves mostly <b>along</b> them.</p>
+      <p>Following those preferred directions from point to point reconstructs the brain's <b>white-matter tracts</b>. Counting how strongly each pair of the 183 regions is linked gives BrainmApp its <b>structural matrix</b>.</p>
+    </article>
+    <article class="sxp">
+      <span class="sxk">Functional MRI</span>
+      <h3>fMRI: watching the traffic</h3>
+      <canvas id="fmriCv" role="img" aria-label="Animation: a brain region activates, blood oxygen rises a few seconds later and the BOLD signal curve peaks"></canvas>
+      <div class="stp" id="fmriStp">
+        <div data-k="0"><i>1</i>Neurons fire</div>
+        <div data-k="1"><i>2</i>Oxygen-rich blood flows in</div>
+        <div data-k="2"><i>3</i>Scanner sees the BOLD signal</div>
+      </div>
+      <p>Active neurons need energy, so <b>oxygen-rich blood</b> rushes to them. Oxygenated and deoxygenated blood behave differently in a magnetic field, and fMRI picks up that difference: the <b>BOLD signal</b>. It peaks about 5 seconds after the activity.</p>
+      <p>BrainmApp uses <b>resting-state fMRI</b>: no task, just slow natural fluctuations. Regions whose signals rise and fall together are functionally connected, giving the <b>functional matrix</b>.</p>
+      <button class="sxb" type="button" id="fmriGo">⚡ Trigger activity</button>
+    </article>
+  </div>
+
+  <div class="mods" id="mods">
+    <button class="mod" type="button" data-m="mri" style="--c:#c9d3e0"><svg viewBox="0 0 160 78" aria-hidden="true"><defs><radialGradient id="mg1" cx=".5" cy=".5" r=".55"><stop offset="0" stop-color="#e8edf3"/><stop offset=".7" stop-color="#8d97a5"/><stop offset="1" stop-color="#3a4250"/></radialGradient></defs><ellipse cx="80" cy="39" rx="34" ry="36" fill="url(#mg1)"/><path d="M80 5 V73" stroke="#1d232c" stroke-width="2"/><g fill="none" stroke="#2a313c" stroke-width="2" stroke-linecap="round"><path d="M56 20 q8 6 2 14"/><path d="M104 20 q-8 6 -2 14"/><path d="M52 44 q10 2 8 12"/><path d="M108 44 q-10 2 -8 12"/><path d="M66 62 q6 -6 12 0"/><path d="M94 62 q-6 -6 -12 0"/></g><ellipse cx="72" cy="38" rx="5" ry="10" fill="#1d232c"/><ellipse cx="88" cy="38" rx="5" ry="10" fill="#1d232c"/></svg><b>MRI</b><small>Anatomy: shape and size</small><span class="use">Used to place regions</span></button>
+    <button class="mod" type="button" data-m="dti" style="--c:#3ea6ff"><svg viewBox="0 0 160 78" aria-hidden="true"><ellipse cx="80" cy="39" rx="34" ry="36" fill="#0d1118" stroke="#3a4556"/><g fill="none" stroke-width="3" stroke-linecap="round"><path class="flow" d="M52 30 Q80 18 108 30" stroke="#ff5a5a"/><path class="flow" d="M50 46 Q80 58 110 46" stroke="#ff5a5a"/><path class="flow" d="M68 10 Q60 40 68 70" stroke="#4dd97a"/><path class="flow" d="M92 10 Q100 40 92 70" stroke="#4dd97a"/><path d="M80 14 V64" stroke="#4d8dff"/></g></svg><b>DTI</b><small>Wiring: white-matter roads</small><span class="use y">BrainmApp: structure</span></button>
+    <button class="mod on" type="button" data-m="fmri" style="--c:#b57bff"><svg viewBox="0 0 160 78" aria-hidden="true"><defs><radialGradient id="mg2"><stop offset="0" stop-color="#ffe066"/><stop offset=".45" stop-color="#ff4d5e"/><stop offset="1" stop-color="#ff4d5e" stop-opacity="0"/></radialGradient></defs><ellipse cx="80" cy="39" rx="34" ry="36" fill="#58616e"/><path d="M80 5 V73" stroke="#2a313c" stroke-width="2"/><circle class="blink" cx="66" cy="62" r="12" fill="url(#mg2)"/><circle class="blink" cx="96" cy="60" r="10" fill="url(#mg2)" style="animation-delay:.6s"/><circle class="blink" cx="70" cy="22" r="8" fill="url(#mg2)" style="animation-delay:1.2s"/></svg><b>fMRI</b><small>Activity via blood oxygen</small><span class="use y">BrainmApp: function</span></button>
+    <button class="mod" type="button" data-m="eeg" style="--c:#4dd9c4"><svg viewBox="0 0 160 78" aria-hidden="true"><circle cx="50" cy="39" r="32" fill="#0d1118" stroke="#3a4556"/><path d="M44 8 L50 2 L56 8" fill="none" stroke="#3a4556"/><g fill="#4dd9c4"><circle cx="50" cy="20" r="3.5"/><circle cx="34" cy="28" r="3.5"/><circle cx="66" cy="28" r="3.5"/><circle cx="50" cy="39" r="3.5"/><circle cx="30" cy="46" r="3.5"/><circle cx="70" cy="46" r="3.5"/><circle cx="40" cy="60" r="3.5"/><circle cx="60" cy="60" r="3.5"/></g><path class="flow" d="M92 39 l6 -14 l5 26 l6 -20 l5 14 l5 -8 l5 10 l6 -22 l5 18 l6 -6 l5 4" fill="none" stroke="#4dd9c4" stroke-width="2"/></svg><b>EEG</b><small>Electrical activity at the scalp</small><span class="use">Not used</span></button>
+  </div>
+  <div class="cmpx">
+    <div><h3 style="margin-bottom:2px">Where and when</h3><p class="sxnote" style="margin:0 0 6px">Each scan trades detail in space for detail in time. Click a bubble.</p><svg id="resSvg" viewBox="0 0 520 330" role="img" aria-label="Chart comparing spatial and temporal resolution of MRI, DTI, fMRI and EEG"></svg></div>
+    <div class="mdet" id="mdet" aria-live="polite"></div>
+  </div>
+  <p class="sxnote">Scores are approximate and for comparison only. In our reference data (MPI-LEMON), DTI and resting-state fMRI come from the same people, so roads and traffic can be compared within one brain.</p>
+</div></section>
 
 <section class="band alt" id="why"><div class="in">
   <h2>Wiring alone is half the story.</h2>
@@ -688,6 +777,186 @@ function assess(){
 }
 
 /* ---------- routing between the landing page and the assessment ---------- */
+/* ---------- fMRI & DTI explainer ---------- */
+function scans(){
+  const prep = cv => { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio||1), W = Math.round(r.width), H = Math.round(r.height);
+    if (cv.width !== W*d || cv.height !== H*d){ cv.width = W*d; cv.height = H*d; }
+    const c = cv.getContext("2d"); c.setTransform(d,0,0,d,0,0); return {c, W, H}; };
+  const live = (cv, draw) => { let raf = 0, vis = false;
+    const tick = () => { draw(performance.now()/1000); if (vis && !RM) raf = requestAnimationFrame(tick); };
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; cancelAnimationFrame(raf); if (vis) raf = requestAnimationFrame(tick); }).observe(cv);
+    addEventListener("resize", () => draw(performance.now()/1000)); };
+  const rnd = () => (Math.random()+Math.random()+Math.random()-1.5)*1.15;
+  const SUL = [[-.55,-.55,.5],[-.72,-.15,.2],[-.62,.3,-.3],[-.45,.62,-.9],[.55,-.55,2.6],[.72,-.15,2.9],[.62,.3,3.4],[.45,.62,4],[-.28,-.78,1.2],[.28,-.78,1.9],[-.2,.84,-1.6],[.2,.84,-1.4]];
+  function slice(c, cx, cy, rx, ry){
+    const g = c.createRadialGradient(cx,cy,ry*.1,cx,cy,ry); g.addColorStop(0,"#5a6371"); g.addColorStop(.75,"#363e4a"); g.addColorStop(1,"#1a1f27");
+    c.fillStyle = g; c.beginPath(); c.ellipse(cx,cy,rx,ry,0,0,7); c.fill();
+    c.strokeStyle = "rgba(255,255,255,.2)"; c.lineWidth = 1.5; c.stroke();
+    c.strokeStyle = "#151a21"; c.lineWidth = 2; c.lineCap = "round";
+    c.beginPath(); c.moveTo(cx,cy-ry); c.lineTo(cx,cy+ry); c.stroke();
+    for (const [x,y,a] of SUL){ const px = cx+x*rx, py = cy+y*ry; c.beginPath(); c.moveTo(px,py);
+      c.quadraticCurveTo(px+Math.cos(a)*rx*.18, py+Math.sin(a)*ry*.18, px+Math.cos(a+.9)*rx*.22, py+Math.sin(a+.9)*ry*.22); c.stroke(); }
+    c.fillStyle = "#12161c";
+    for (const s of [-1,1]){ c.beginPath(); c.ellipse(cx+s*rx*.13,cy,rx*.08,ry*.26,0,0,7); c.fill(); }
+  }
+  const label = (c, txt, x, y, col, al) => { c.fillStyle = col||"#a9d2f5"; c.font = "12px Inter,sans-serif"; c.textAlign = al||"left"; c.fillText(txt, x, y); };
+
+  /* fMRI: activity -> blood -> BOLD */
+  const fcv = $("fmriCv"), fst = [...$("fmriStp").children];
+  const G = t => t <= 0 ? 0 : t**5*Math.exp(-t)/120 - t**15*Math.exp(-t)/(6*1.3076744e12);
+  let HM = 0; for (let t = 0; t < 30; t += .05) HM = Math.max(HM, G(t));
+  const stims = []; let t0 = null, nextAuto = 1;
+  const bold = t => stims.reduce((a,s) => a + G(t-s), 0)/HM;
+  const SPOT = [[-.3,.66,1],[.32,.64,.9],[-.44,-.12,.55]];
+  function drawF(abs){
+    if (t0 === null){ t0 = abs; if (RM) stims.push(-5); }
+    const t = abs - t0;
+    if (!RM && t >= nextAuto){ stims.push(t); nextAuto = t + 12; }
+    while (stims.length && t - stims[0] > 40) stims.shift();
+    const {c, W, H} = prep(fcv); if (W < 40 || H < 40) return;
+    c.clearRect(0,0,W,H);
+    const top = H*.6, cx = W/2, cy = top/2 + 6, ry = top*.43, rx = ry*.82;
+    slice(c, cx, cy, rx, ry);
+    const last = stims.filter(s => s <= t).pop(), d = last === undefined ? 99 : t - last;
+    const b = Math.max(0, Math.min(1.2, bold(t)));
+    if (d > .8 && d < 6){ c.fillStyle = "#ff5a6a";
+      for (const [x,y,w] of SPOT) for (let k = 0; k < 6; k++){ const f = ((t*.7 + k/6) % 1), a = k*1.05 + x*3;
+        const sx = cx + x*rx + Math.cos(a)*rx*.5*w, sy = cy + y*ry + Math.sin(a)*ry*.4*w;
+        c.globalAlpha = .85*Math.sin(f*Math.PI); c.beginPath(); c.arc(sx + (cx+x*rx-sx)*f, sy + (cy+y*ry-sy)*f, 2.2, 0, 7); c.fill(); }
+      c.globalAlpha = 1; }
+    for (const [x,y,w] of SPOT){ const px = cx+x*rx, py = cy+y*ry, r = rx*.42*w, a = Math.min(1, b*w);
+      if (a > .02){ const g = c.createRadialGradient(px,py,0,px,py,r); g.addColorStop(0,`rgba(255,230,110,${a})`); g.addColorStop(.45,`rgba(255,77,94,${a*.85})`); g.addColorStop(1,"rgba(255,77,94,0)");
+        c.fillStyle = g; c.beginPath(); c.arc(px,py,r,0,7); c.fill(); } }
+    if (d < 1.2){ c.fillStyle = "#fff";
+      for (let i = 0; i < 18; i++){ const [x,y,w] = SPOT[i%3], ang = i*2.4 + t*9, rr = rx*.2*w*((i*37 % 10)/10);
+        c.globalAlpha = .3 + Math.random()*.7; c.beginPath(); c.arc(cx+x*rx+Math.cos(ang)*rr, cy+y*ry+Math.sin(ang)*rr, 1.8, 0, 7); c.fill(); }
+      c.globalAlpha = 1; }
+    label(c, "top view", 12, 20, "#6f7d8f"); label(c, "front", cx, cy-ry-6 < 12 ? 12 : cy-ry-6, "#6f7d8f", "center");
+    const x0 = 14, x1 = W - 14, y0 = top + 16, y1 = H - 22, win = 20, base = y1 - 20, amp = (base - y0)/1.15;
+    const X = tt => x1 - (t - tt)/win*(x1 - x0);
+    c.strokeStyle = "#212833"; c.lineWidth = 1; c.beginPath(); c.moveTo(x0,base); c.lineTo(x1,base); c.stroke();
+    c.fillStyle = "#cdb6ff";
+    for (const s of stims){ const a = Math.max(x0, X(s)), e = Math.min(x1, X(s+1)); if (e > a) c.fillRect(a, y1-8, e-a, 8); }
+    c.beginPath(); c.lineWidth = 2.5; c.strokeStyle = "#ff6b5e"; c.shadowColor = "#ff4d5e"; c.shadowBlur = 8;
+    for (let i = 0; i <= 160; i++){ const tt = t - win + i*win/160, xx = X(tt), yy = base - bold(tt)*amp; i ? c.lineTo(xx,yy) : c.moveTo(xx,yy); }
+    c.stroke(); c.shadowBlur = 0;
+    c.fillStyle = "#fff"; c.beginPath(); c.arc(x1, base - b*amp, 4, 0, 7); c.fill();
+    label(c, "BOLD signal", x0, y0 + 4, "#ff8a7e"); label(c, "neural activity", x0 + 92, y0 + 4, "#cdb6ff");
+    label(c, "−20 s", x0, H - 6, "#6f7d8f"); label(c, "−10 s", (x0+x1)/2, H - 6, "#6f7d8f", "center"); label(c, "now", x1, H - 6, "#6f7d8f", "right");
+    const k = d < 1.2 ? 0 : d < 4 ? 1 : d < 11 ? 2 : -1;
+    fst.forEach((e,i) => e.classList.toggle("on", i === k));
+  }
+  $("fmriGo").onclick = () => { const a = performance.now()/1000; if (t0 === null) t0 = a; const t = a - t0; stims.push(t); nextAuto = t + 14; if (RM) drawF(a + 5); };
+  live(fcv, drawF);
+
+  /* DTI: free diffusion -> along fibres -> tracts */
+  const dcv = $("dtiCv"), dst = [...$("dtiStp").children];
+  let mode = 0, mStart = null, hold = 0, cyc = -1, lastD = 0;
+  const P = Array.from({length: 75}, (_, i) => ({x: 0, y: 0, o: 0, k: i % 5}));
+  const setMode = m => { mode = m; mStart = null; cyc = -1; dst.forEach((e,i) => { e.classList.toggle("on", i === m); e.setAttribute("aria-pressed", i === m); }); };
+  dst.forEach(b => b.onclick = () => { setMode(+b.dataset.k); hold = performance.now()/1000 + 16; if (RM) drawD(performance.now()/1000); });
+  const step = (q = 1) => P.forEach(p => { if (mode === 0){ p.x += rnd()*4.5*q; p.y += rnd()*4.5*q; } else { p.x += rnd()*7*q; p.o = Math.max(-4.5, Math.min(4.5, p.o + rnd()*.9)); } });
+  const TR = [
+    {c: "#ff5a5a", f: t => [-.78 + 1.56*t, -.5 - .14*Math.sin(Math.PI*t)]},
+    {c: "#ff5a5a", f: t => [-.78 + 1.56*t, .55 + .14*Math.sin(Math.PI*t)]},
+    {c: "#ff5a5a", f: t => [-.62 + 1.24*t, .02 - .05*Math.sin(Math.PI*t)]},
+    {c: "#4dd97a", f: t => [-(.52 + .14*Math.sin(Math.PI*t)), -.82 + 1.64*t]},
+    {c: "#4dd97a", f: t => [ .52 + .14*Math.sin(Math.PI*t), -.82 + 1.64*t]},
+    {c: "#4dd97a", f: t => [-(.25 + .06*Math.sin(Math.PI*t)), -.7 + 1.1*t]},
+    {c: "#4dd97a", f: t => [ .25 + .06*Math.sin(Math.PI*t), -.7 + 1.1*t]}];
+  function drawD(abs){
+    if (mStart === null) mStart = abs;
+    if (!RM && abs > hold && abs - mStart > 6){ setMode((mode + 1) % 3); mStart = abs; }
+    const e = abs - mStart, {c, W, H} = prep(dcv); if (W < 40 || H < 40) return;
+    c.clearRect(0,0,W,H);
+    const cx = W/2, cy = H/2 - 6;
+    if (mode < 2){
+      const cy2 = Math.floor(e/4); if (cy2 !== cyc){ cyc = cy2; P.forEach(p => { p.x = 0; p.y = 0; p.o = rnd()*2; }); if (RM) for (let i = 0; i < 90; i++) step(); }
+      if (!RM) step(Math.sqrt(Math.min(.25, Math.max(.001, abs - lastD))*60)); lastD = abs;
+      if (mode === 0){
+        const g = c.createRadialGradient(cx,cy,0,cx,cy,Math.min(W,H)*.6); g.addColorStop(0,"rgba(62,166,255,.10)"); g.addColorStop(1,"rgba(62,166,255,0)");
+        c.fillStyle = g; c.fillRect(0,0,W,H);
+        const r = Math.sqrt(P.reduce((a,p) => a + p.x*p.x + p.y*p.y, 0)/P.length)*1.35 + 6;
+        c.setLineDash([5,6]); c.strokeStyle = "#3ea6ff"; c.lineWidth = 1.5; c.beginPath(); c.arc(cx,cy,r,0,7); c.stroke(); c.setLineDash([]);
+        c.fillStyle = "#9fd6ff"; P.forEach(p => { c.beginPath(); c.arc(cx+p.x, cy+p.y, 2.4, 0, 7); c.fill(); });
+        label(c, W < 440 ? "Open fluid: spreads in every direction" : "Open fluid: water spreads the same in every direction", 12, H - 12);
+      } else {
+        const gap = Math.min(30, H/7), wave = (x, k) => 7*Math.sin(x/W*2*Math.PI + k*.6), yk = (x, k) => cy + (k-2)*gap + wave(x,k);
+        for (let k = 0; k < 5; k++){ c.beginPath(); for (let x = 0; x <= W; x += 6){ const y = yk(x,k); x ? c.lineTo(x,y) : c.moveTo(x,y); }
+          c.lineCap = "round"; c.strokeStyle = "#16283f"; c.lineWidth = 15; c.stroke(); c.strokeStyle = "rgba(62,166,255,.35)"; c.lineWidth = 1; c.stroke(); }
+        const mid = P.filter(p => p.k === 2), rxE = Math.sqrt(mid.reduce((a,p) => a + p.x*p.x, 0)/mid.length)*1.5 + 8;
+        c.setLineDash([5,6]); c.strokeStyle = "#3ea6ff"; c.lineWidth = 1.5; c.beginPath(); c.ellipse(cx, yk(cx,2), rxE, 11, 0, 0, 7); c.stroke(); c.setLineDash([]);
+        c.fillStyle = "#9fd6ff"; P.forEach(p => { const x = cx + p.x; c.beginPath(); c.arc(x, yk(x,p.k) + p.o, 2.4, 0, 7); c.fill(); });
+        label(c, W < 440 ? "In a fibre: moves along it" : "Inside a fibre: water moves mostly along it", 12, H - 12);
+      }
+    } else {
+      const ry = (H - 50)*.48, rx = Math.min(W*.36, ry*.82), oy = cy - 4;
+      c.fillStyle = "#0a0e14"; c.strokeStyle = "#3a4556"; c.lineWidth = 1.5; c.beginPath(); c.ellipse(cx,oy,rx,ry,0,0,7); c.fill(); c.stroke();
+      const p = RM ? 1 : Math.min(1, e/2.4), n = 48;
+      c.lineCap = "round"; c.lineWidth = 3.5;
+      TR.forEach((tr, j) => { c.strokeStyle = tr.c; c.shadowColor = tr.c; c.shadowBlur = 8; c.beginPath();
+        for (let i = 0; i <= Math.floor(p*n); i++){ const [x,y] = tr.f(i/n), X = cx + x*rx, Y = oy + y*ry; i ? c.lineTo(X,Y) : c.moveTo(X,Y); } c.stroke();
+        if (p === 1 && !RM){ const [x,y] = tr.f((e*.35 + j*.17) % 1); c.shadowBlur = 0; c.fillStyle = "#fff"; c.beginPath(); c.arc(cx+x*rx, oy+y*ry, 2.6, 0, 7); c.fill(); } });
+      c.shadowBlur = 0;
+      for (const s of [-1,1]){ c.fillStyle = "rgba(77,141,255,.85)"; c.beginPath(); c.arc(cx + s*.36*rx, oy + .3*ry, Math.max(2, 10*p), 0, 7); c.fill();
+        c.fillStyle = "#cfe0ff"; c.beginPath(); c.arc(cx + s*.36*rx, oy + .3*ry, 2.5*p, 0, 7); c.fill(); }
+      label(c, "Reconstructed tracts, top view", 12, 20, "#6f7d8f");
+      const L = [["#ff5a5a","left–right"],["#4dd97a","front–back"],["#4d8dff","up–down"]]; let lx = 12;
+      c.font = "12px Inter,sans-serif";
+      for (const [col, t] of L){ c.fillStyle = col; c.fillRect(lx, H - 17, 14, 4); label(c, t, lx + 19, H - 11); lx += 32 + c.measureText(t).width; }
+    }
+  }
+  live(dcv, drawD);
+
+  /* comparison: MRI vs DTI vs fMRI vs EEG */
+  const MODS = {
+    mri: {n: "MRI", full: "Structural MRI", tag: "Anatomy", c: "#c9d3e0", t: 240, s: 1, m: [95,5,100,15],
+      one: "A detailed 3D picture of the brain's anatomy.",
+      f: [["Measures","How tissues respond to a strong magnetic field"],["Shows","Shape and size of grey matter, white matter and fluid"],["Spatial detail","About 1 mm"],["Timing","One still image, a few minutes to scan"],["Activity?","No"],["In BrainmApp","Used to place the 183 regions on each brain"]]},
+    dti: {n: "DTI", full: "Diffusion tensor imaging", tag: "Wiring", c: "#3ea6ff", t: 600, s: 2, m: [85,5,100,15],
+      one: "An MRI technique that follows water to map the brain's wiring.",
+      f: [["Measures","The direction water diffuses in tissue"],["Shows","White-matter tracts that link regions"],["Spatial detail","About 2 mm"],["Timing","One still map, several minutes to scan"],["Activity?","No: it shows the roads, not the traffic"],["In BrainmApp","Structural connectivity matrix (183 × 183)"]]},
+    fmri: {n: "fMRI", full: "Functional MRI", tag: "Activity", c: "#b57bff", t: 1.5, s: 2.5, m: [75,40,100,15],
+      one: "An MRI technique that follows blood oxygen to track brain activity.",
+      f: [["Measures","Blood-oxygen changes (BOLD) that follow neural activity"],["Shows","Which regions are active and which work together"],["Spatial detail","About 2–3 mm"],["Timing","An image every 1–2 s; the signal lags activity by about 5 s"],["Activity?","Yes, indirectly"],["In BrainmApp","Functional connectivity matrix (183 × 183)"]]},
+    eeg: {n: "EEG", full: "Electroencephalography", tag: "Electrical", c: "#4dd9c4", t: .002, s: 20, m: [20,98,25,90],
+      one: "Electrodes on the scalp record the brain's electrical activity.",
+      f: [["Measures","Electrical activity of large groups of neurons, at the scalp"],["Shows","Brain rhythms and very fast responses"],["Spatial detail","Centimetres; deep regions are hard to see"],["Timing","Milliseconds"],["Activity?","Yes, directly"],["In BrainmApp","Not used"]]}};
+  const ML = ["Spatial detail","Timing detail","Reaches deep brain","Portable & low-cost"];
+  const X0 = 78, X1 = 500, Y0 = 24, Y1 = 268, lg = Math.log10;
+  const lx = t => X0 + (lg(t)+3)/6*(X1-X0), ly = s => Y0 + (lg(s)-lg(.6))/(lg(50)-lg(.6))*(Y1-Y0);
+  let cur = "fmri";
+  function chart(){
+    let h = `<rect x="${X0}" y="${Y0}" width="${X1-X0}" height="${Y1-Y0}" rx="8" fill="#0a0e14" stroke="#212833"/>`;
+    for (const [t,l] of [[.001,"1 ms"],[.1,"0.1 s"],[1,"1 s"],[60,"1 min"],[600,"10 min"]])
+      h += `<line x1="${lx(t)}" x2="${lx(t)}" y1="${Y0}" y2="${Y1}" stroke="#1a202a"/><text x="${lx(t)}" y="${Y1+16}" fill="#a9d2f5" font-size="11" text-anchor="middle">${l}</text>`;
+    for (const [s,l] of [[1,"1 mm"],[3,"3 mm"],[10,"1 cm"],[30,"3 cm"]])
+      h += `<line x1="${X0}" x2="${X1}" y1="${ly(s)}" y2="${ly(s)}" stroke="#1a202a"/><text x="${X0-8}" y="${ly(s)+4}" fill="#a9d2f5" font-size="11" text-anchor="end">${l}</text>`;
+    h += `<text x="${(X0+X1)/2}" y="${Y1+36}" fill="#eef2f7" font-size="12" text-anchor="middle">time per measurement →</text>`;
+    h += `<text transform="translate(16 ${(Y0+Y1)/2}) rotate(-90)" fill="#eef2f7" font-size="12" text-anchor="middle">finer detail →</text>`;
+    h += `<text x="${X0+10}" y="${Y0+18}" fill="#6f7d8f" font-size="11">sharp and fast: no single scan gets here</text>`;
+    for (const [k,d] of Object.entries(MODS)){ const x = lx(d.t), y = ly(d.s), on = k === cur;
+      h += `<g class="bub" data-m="${k}" opacity="${on ? 1 : .55}">`;
+      if (on && !RM) h += `<circle cx="${x}" cy="${y}" r="22" fill="none" stroke="${d.c}" stroke-width="2"><animate attributeName="r" values="22;36" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="1.8s" repeatCount="indefinite"/></circle>`;
+      h += `<circle cx="${x}" cy="${y}" r="22" fill="${d.c}" fill-opacity="${on ? .35 : .18}" stroke="${d.c}" stroke-width="${on ? 3 : 1.5}"/><text x="${x}" y="${y+4}" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">${d.n}</text></g>`; }
+    $("resSvg").innerHTML = h;
+    $("resSvg").querySelectorAll(".bub").forEach(g => g.addEventListener("click", () => pick(g.dataset.m)));
+  }
+  function pick(k){
+    cur = k; const d = MODS[k], box = $("mdet");
+    document.querySelectorAll("#mods .mod").forEach(b => { b.classList.toggle("on", b.dataset.m === k); b.setAttribute("aria-pressed", b.dataset.m === k); });
+    box.style.setProperty("--c", d.c);
+    box.innerHTML = `<span class="sxk" style="color:${d.c}">${d.tag}</span><h3>${d.full}</h3><p class="one">${d.one}</p>`
+      + ML.map(l => `<div class="mt"><span>${l}</span><div><i style="width:0"></i></div></div>`).join("")
+      + `<ul class="facts">${d.f.map(([a,b]) => `<li><span>${a}</span><span style="color:var(--ink)">${b}</span></li>`).join("")}</ul>`;
+    requestAnimationFrame(() => requestAnimationFrame(() => box.querySelectorAll(".mt i").forEach((i,j) => i.style.width = d.m[j] + "%")));
+    chart();
+  }
+  document.querySelectorAll("#mods .mod").forEach(b => b.addEventListener("click", () => pick(b.dataset.m)));
+  pick(cur);
+}
+scans();
+
 function route(){ const h = location.hash.slice(1), a = h==="assess";
   $("v-home").hidden = a; $("v-assess").hidden = !a;
   if (a) scrollTo(0,0); else if (h){ const el = document.getElementById(h); if (el) el.scrollIntoView(); } else scrollTo(0,0); }

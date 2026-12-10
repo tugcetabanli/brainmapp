@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrainmApp</title>
+<meta name="claude:search" content="BrainmApp is a dark, animated website for a brain-connectivity research prototype. It explains why structural and functional connectivity should be read together, shows two brain biotypes as infographics, and lets a visitor upload two connectivity matrices to see a biotype, confidence, network profile and a hypothesis-based treatment pathway. Glowing brain-network animations in blue and violet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  confident med-tech launch page, calm where it matters (results, treatment, disclaimers)
+   IDEA   a live brain-network monitor: nodes are the 183 real region centres, traffic pulses along the roads
+   PICTURE animated top-view brain network in the hero; the same instrument switches between structure, function and coupling
+   COLOUR near-black ground, white ink, electric blue (biotype 1 / structure), violet (biotype 2 / function), red for the person
+   TYPE   Space Grotesk display + Inter text
+   LAYOUT landing: hero with brain, why-both monitor, biotype cards, steps, vision, CTA; assess view: upload, wait, results, treatment */
+:root{color-scheme:dark;--bg:#07090d;--ink:#eef2f7;--mut:#a9d2f5;--grey:#b9c0cb;--rule:#212833;--pan:#0d1118;--b1:#3ea6ff;--b2:#b57bff;--me:#ff4d5e;--soft:rgba(62,166,255,.10);--lil:#cdb6ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.06;margin:0}
+h1{font-size:clamp(42px,7vw,84px)}
+h2{font-size:clamp(30px,4vw,48px);margin-bottom:14px;text-wrap:balance}
+h3{font-size:21px;font-weight:500;margin-bottom:8px}
+p{margin:0 0 12px;max-width:66ch}
+a{color:var(--b1)}
+.band{padding-block:clamp(44px,7vw,96px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.sub{color:var(--mut);font-size:18px}
+.grad{background:linear-gradient(90deg,var(--b1),var(--b2));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{position:sticky;top:0;z-index:20;background:rgba(7,9,13,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+nav .in{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:10px max(5vw,16px)}
+.logo{font:700 21px "Space Grotesk",sans-serif;margin-right:auto;display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+.logo svg{width:26px;height:26px}.logo b{color:var(--b1)}
+nav a.l{color:var(--mut);text-decoration:none;font-size:15px}nav a.l:hover{color:var(--ink)}
+.cta{display:inline-flex;align-items:center;gap:10px;font:600 16px Inter,sans-serif;min-height:48px;padding:0 24px;border-radius:99px;border:0;background:linear-gradient(90deg,var(--b1),var(--b2));color:#060912;cursor:pointer;text-decoration:none;box-shadow:0 0 28px rgba(110,140,255,.45);transition:transform .2s,box-shadow .2s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(140,140,255,.7)}
+.cta.sm{min-height:40px;padding:0 18px;font-size:15px}
+.ghost{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;border:1px solid var(--b1);color:var(--ink);text-decoration:none;font:500 16px Inter,sans-serif;background:none;cursor:pointer}
+.ghost:hover{background:var(--soft)}
+.cta:focus-visible,.ghost:focus-visible,.btn:focus-visible,.tab:focus-visible,.card:focus-visible,.tx:focus-visible{outline:3px solid var(--me);outline-offset:3px}
+.hero{position:relative;overflow:hidden;min-height:min(88svh,820px);display:grid;align-items:center}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;width:100%;pointer-events:none}
+.hero .txt{max-width:640px;pointer-events:auto;background:radial-gradient(closest-side,rgba(7,9,13,.85),rgba(7,9,13,.4) 70%,transparent);padding:20px 20px 20px 0}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px;max-width:640px}
+.stats div{border-left:2px solid var(--b1);padding-left:12px}
+.stats b{display:block;font:700 clamp(26px,3.4vw,38px) "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.stats small{color:var(--mut);font-size:13px}
+.alt{background:var(--pan);border-block:1px solid var(--rule)}
+.mon{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;align-items:center;margin-top:20px}
+.screen{position:relative;height:440px;border:1px solid var(--rule);border-radius:18px;background:radial-gradient(circle at 50% 45%,#0e1624,#07090d 70%);overflow:hidden}
+.screen canvas{position:absolute;inset:0;width:100%;height:100%}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tab{font:500 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--rule);background:var(--pan);color:var(--mut);cursor:pointer}
+.tab[aria-selected=true]{color:#060912;background:var(--b1);border-color:var(--b1)}
+.tab[data-m=function][aria-selected=true]{background:var(--b2);border-color:var(--b2)}
+.tab[data-m=coupling][aria-selected=true]{background:linear-gradient(90deg,var(--b1),var(--b2));border-color:transparent}
+.tw{min-height:7.5em}
+.tw h3{font-size:clamp(24px,2.6vw,32px);font-weight:700}
+.tw p{font-size:18px;color:var(--ink)}
+.caret{display:inline-block;width:2px;height:1em;background:var(--b1);vertical-align:-2px;margin-left:2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.bens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.ben{border:1px solid var(--rule);border-radius:14px;padding:18px;background:linear-gradient(160deg,rgba(62,166,255,.08),transparent 60%)}
+.ben b{display:block;font:700 30px "Space Grotesk",sans-serif;margin-bottom:4px}
+.ben p{margin:0;color:var(--mut);font-size:15px}
+.bts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:26px}
+.card{position:relative;text-align:left;font:inherit;color:inherit;border:1px solid var(--rule);border-radius:18px;padding:22px;background:var(--pan);cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s;width:100%}
+.card:hover{transform:translateY(-4px)}
+.card.c1:hover,.card.c1[aria-expanded=true]{border-color:var(--b1);box-shadow:0 0 34px rgba(62,166,255,.25)}
+.card.c2:hover,.card.c2[aria-expanded=true]{border-color:var(--b2);box-shadow:0 0 34px rgba(181,123,255,.25)}
+.card .top{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:16px;align-items:center}
+.card canvas{width:170px;height:190px;display:block}
+.num{font:700 15px Inter,sans-serif;letter-spacing:.02em}
+.c1 .num{color:var(--b1)}.c2 .num{color:var(--b2)}
+.card h3{font-size:26px;font-weight:700;margin:4px 0 8px}
+.card p{color:var(--mut);font-size:15px;margin:0}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}
+.card[aria-expanded=true] .more{grid-template-rows:1fr}
+.more>div{overflow:hidden}
+.more ul{margin:14px 0 0;padding-left:18px;font-size:15px}
+.hint{font-size:13px;color:var(--mut);margin-top:12px;display:block}
+.prof{margin-top:14px;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 10px;font-size:13px;align-items:center}
+.pb{position:relative;height:10px}
+.pb::before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;border-left:1px solid #3a4556}
+.pb s{position:absolute;top:1px;height:8px;border-radius:2px}
+.fanbox{margin-top:30px;border:1px solid var(--rule);border-radius:18px;padding:20px clamp(14px,2.4vw,28px) 14px;background:linear-gradient(180deg,#0c1017,#080b10)}
+.fan{position:relative;height:250px;margin:10px 0 4px}
+.dots{position:absolute;left:4%;right:4%;top:30px;bottom:50px}
+.dot{position:absolute;width:9px;height:9px;margin:0 0 -4.5px -4.5px;border-radius:50%;animation:drop .7s backwards cubic-bezier(.2,.8,.3,1.2)}
+@keyframes drop{from{transform:translateY(-120px);opacity:0}}
+.dot.b1{background:var(--b1);box-shadow:0 0 6px rgba(62,166,255,.6)}
+.dot.b2{background:var(--b2);box-shadow:0 0 6px rgba(181,123,255,.6)}
+.dot.low{background:var(--bg);border:1.5px solid var(--mut)}
+.axis{position:absolute;left:4%;right:4%;bottom:46px;border-top:1px solid var(--mut)}
+.pole{position:absolute;bottom:0;font-size:14px;max-width:44%;color:var(--mut)}
+.pole.l{left:4%}.pole.r{right:4%;text-align:right}
+.me{position:absolute;top:0;bottom:46px;width:0;border-left:2.5px solid var(--me);box-shadow:0 0 12px var(--me);transition:left .8s cubic-bezier(.2,.8,.2,1)}
+.me span{position:absolute;top:0;left:8px;white-space:nowrap;font:600 14px Inter,sans-serif;color:var(--me);background:var(--bg);padding:0 4px}
+.me.flip span{left:auto;right:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.step{border:1px solid var(--rule);border-radius:14px;padding:18px;background:var(--bg);cursor:pointer;text-align:left;font:inherit;color:inherit;transition:border-color .2s}
+.step:hover,.step[aria-expanded=true]{border-color:var(--b1)}
+.step i{font:700 40px "Space Grotesk",sans-serif;font-style:normal;color:transparent;-webkit-text-stroke:1px var(--b1)}
+.step h3{margin-top:6px}
+.step .more p{color:var(--mut);font-size:15px;margin:8px 0 0}
+.step[aria-expanded=true] .more{grid-template-rows:1fr}
+.vis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.vis div{border:1px solid var(--rule);border-radius:14px;padding:20px;background:linear-gradient(135deg,rgba(62,166,255,.09),rgba(181,123,255,.06))}
+.vis b{display:block;font:500 19px "Space Grotesk",sans-serif;margin-bottom:6px}
+.vis p{margin:0;color:var(--mut);font-size:15px}
+.ctaband{text-align:center;background:radial-gradient(700px 300px at 50% 100%,rgba(181,123,255,.22),transparent 70%),radial-gradient(700px 300px at 50% 0%,rgba(62,166,255,.15),transparent 70%)}
+.ctaband p{margin:0 auto 26px}
+footer{border-top:1px solid var(--rule);font-size:13px;color:var(--grey)}
+footer p{max-width:none}
+.contact{display:flex;flex-wrap:wrap;gap:6px 22px;color:var(--lil);font-size:14px;margin-top:10px}
+.contact a{color:var(--lil)}
+[hidden]{display:none!important}
+.track{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
+.track span{font-size:14px;color:var(--mut);border:1px solid var(--rule);border-radius:99px;padding:4px 14px}
+.track span.on{color:#060912;background:var(--b1);border-color:var(--b1)}
+.track span.ok{color:var(--b1);border-color:var(--b1)}
+.panel{border:1px solid var(--rule);border-radius:18px;padding:clamp(16px,2.6vw,28px);background:var(--pan)}
+.load{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--b1)}
+.drop{position:relative;border:1.5px dashed var(--b1);border-radius:12px;padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;background:rgba(7,9,13,.6)}
+.drop.on{background:var(--soft)}
+.drop label{position:relative;display:flex;flex-direction:column;gap:2px;cursor:pointer;font-size:14px;color:var(--mut)}
+.drop label b{color:var(--ink);font-weight:600;font-size:15px}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.pick{display:inline-flex;align-items:center;gap:8px;margin-top:6px}
+.pick u{text-decoration:none;font:500 14px Inter,sans-serif;color:var(--ink);border:1px solid var(--b1);border-radius:6px;padding:6px 10px;background:var(--pan)}
+.pick i{font-style:normal;font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.note{font-size:13px;color:var(--mut)}
+.err{color:var(--me);font-size:15px;margin-top:10px}
+.wait{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:center;margin-top:18px}
+.wait canvas{width:200px;height:200px}
+.wait h3{font-size:26px}
+.status{font-size:17px;color:var(--mut);min-height:1.6em}
+.bar0{height:6px;border-radius:9px;background:var(--rule);overflow:hidden;margin:14px 0 18px;max-width:440px}
+.bar0 i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--b1),var(--b2));transition:width .4s}
+.pulse{animation:pu 1.6s infinite}
+@keyframes pu{50%{box-shadow:0 0 0 12px rgba(140,140,255,0),0 0 40px rgba(140,140,255,.7)}}
+.rise{animation:rise .7s both cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.res-h{display:flex;flex-wrap:wrap;gap:22px 34px;align-items:center}
+.res-h .badge{flex:1 1 320px}
+.res-h .ring,.res-h .kpi{flex:none}
+.badge{display:flex;align-items:center;gap:18px}
+.badge .bn{font:700 clamp(64px,9vw,104px)/.9 "Space Grotesk",sans-serif}
+.badge small{display:block;font-size:15px;color:var(--mut)}
+.badge h2{margin:2px 0 0;font-size:clamp(24px,3vw,34px)}
+.ring{position:relative;width:108px;min-width:108px;height:108px}
+.ring svg{width:108px;height:108px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .v{transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1);stroke-linecap:round}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:700 22px "Space Grotesk",sans-serif}
+.ring div small{font:400 12px Inter,sans-serif;color:var(--mut)}
+.kpi b{display:block;font:700 30px "Space Grotesk",sans-serif;white-space:nowrap}
+.kpi small{color:var(--mut);font-size:13px}
+.two{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:22px;margin-top:22px}
+.brainbox{position:relative;height:360px;border:1px solid var(--rule);border-radius:16px;background:radial-gradient(circle at 50% 45%,#0e1624,#07090d 70%)}
+.brainbox canvas{position:absolute;inset:0;width:100%;height:100%}
+.brainbox .cap{position:absolute;left:14px;bottom:10px;font-size:13px;color:var(--mut)}
+.scale{position:absolute;right:14px;bottom:12px;width:120px;height:8px;border-radius:4px;background:linear-gradient(90deg,#1b3a6b,#3ea6ff,#b57bff,#fff)}
+.scale::before,.scale::after{position:absolute;top:10px;font-size:12px;color:var(--mut)}
+.scale::before{content:"low";left:0}.scale::after{content:"high";right:0}
+.explain{margin-top:22px;border-left:3px solid var(--b1);padding:4px 0 4px 18px;font-size:18px}
+.explain.b2{border-color:var(--b2)}
+.row{display:grid;grid-template-columns:10em minmax(0,1fr) 3.2em 8.5em;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.row.h{font-size:13px;color:var(--mut);border-bottom:1px solid #3a4556}
+.strip{position:relative;height:22px}
+.strip i{position:absolute;top:5px;width:1px;height:12px;background:rgba(62,166,255,.55)}
+.strip em{position:absolute;top:0;width:4px;height:22px;margin-left:-2px;background:var(--me);border-radius:2px;box-shadow:0 0 8px var(--me);transition:left .8s}
+.strip::before{content:"";position:absolute;left:25%;right:25%;top:3px;bottom:3px;background:var(--soft);border-radius:3px}
+.pc{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.why{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:6px 10px;align-items:center;font-size:14px}
+.bar{position:relative;height:16px}
+.bar::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--mut)}
+.bar s{position:absolute;top:2px;height:12px;border-radius:2px;transition:width .8s,left .8s}
+.why-h{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin:4px 0 6px 10.1em}
+details{border:1px solid var(--rule);border-radius:12px;padding:12px 16px;margin-top:12px;background:var(--bg)}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--mut);margin:10px 0 0;font-size:15px}
+.disc{color:var(--grey);font-size:13px;border-top:1px solid var(--rule);margin-top:22px;padding-top:12px;max-width:none}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:center;margin-top:22px}
+.opt{border:1px solid var(--rule);border-radius:20px;padding:26px 20px;text-align:center;background:var(--bg);opacity:.35;filter:grayscale(1);transform:scale(.94);transition:all .6s cubic-bezier(.2,.8,.2,1)}
+.opt svg{width:64px;height:64px;margin-bottom:10px}
+.opt b{display:block;font:700 22px "Space Grotesk",sans-serif}
+.opt small{color:var(--mut);font-size:14px}
+.opt.act{opacity:1;filter:none;transform:scale(1.06);border-color:transparent;background:linear-gradient(var(--pan),var(--pan)) padding-box,linear-gradient(135deg,var(--b1),var(--b2)) border-box;border:2px solid transparent;box-shadow:0 0 50px rgba(140,130,255,.35)}
+.tag{display:inline-block;font:500 13px Inter,sans-serif;border:1px solid var(--b2);border-radius:99px;padding:2px 12px;color:var(--lil)}
+.tx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.tx>div{border:1px solid var(--rule);border-radius:14px;padding:18px;background:var(--bg)}
+.tx ul{margin:8px 0 0;padding-left:18px}.tx li{margin-bottom:8px}
+.chip{display:inline-block;border:1px solid var(--b1);color:var(--ink);border-radius:99px;padding:4px 12px;margin:6px 6px 0 0;font-size:14px;background:var(--soft)}
+.warn{margin-top:18px;border:1px solid var(--me);border-radius:12px;padding:14px 16px;background:rgba(255,77,94,.08);font-weight:500}
+
+.pill{position:absolute;left:14px;top:14px;z-index:2;font:500 14px Inter,sans-serif;padding:8px 14px;border-radius:99px;background:rgba(7,9,13,.85);border:1px solid var(--rule);color:var(--mut);transition:all .25s;pointer-events:none}
+.pill.hot{color:#060912;background:linear-gradient(90deg,var(--b1),var(--b2));border-color:transparent;box-shadow:0 0 22px rgba(140,140,255,.55)}
+.node{position:absolute;left:14px;bottom:14px;z-index:2;width:min(290px,calc(100% - 28px));padding:16px 16px 14px;border-radius:14px;background:rgba(10,14,21,.94);border:1px solid var(--b1);box-shadow:0 0 30px rgba(62,166,255,.25);animation:rise .4s both}
+.node h4{margin:0 0 2px;font:700 18px "Space Grotesk",sans-serif}
+.node .nt{font-size:13px;font-weight:600}
+.node p{font-size:14px;color:var(--mut);margin:8px 0}
+.node dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:0;font-size:13px}
+.node dt{color:var(--mut)}.node dd{margin:0;font-variant-numeric:tabular-nums}
+.node .x{position:absolute;right:8px;top:6px;width:32px;height:32px;border:0;background:none;color:var(--mut);font-size:20px;cursor:pointer}
+.ncbar{height:6px;border-radius:3px;background:var(--rule);margin-top:8px;overflow:hidden}.ncbar i{display:block;height:100%;background:linear-gradient(90deg,var(--b1),var(--b2))}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;gap:16px;scrollbar-width:none;border-radius:16px}
+.car::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;border:1px solid var(--rule);border-radius:16px;padding:20px;background:var(--bg)}
+.slide svg{width:100%;height:120px;display:block;margin-bottom:14px}
+.slide h3{font-size:clamp(22px,2.4vw,28px);font-weight:700}
+.slide p{color:var(--ink);font-size:16px;margin:0}
+.slide .k{display:inline-block;font-size:13px;color:var(--mut);margin-bottom:6px}
+.cnav{display:flex;align-items:center;gap:10px;margin-top:14px}
+.cnav .ar{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--pan);color:var(--ink);font-size:18px;cursor:pointer}
+.cnav .ar:hover{border-color:var(--b1)}
+.cdots{display:flex;gap:8px;flex:1;justify-content:center;flex-wrap:wrap}
+.cdots button{font:500 14px Inter,sans-serif;min-height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--rule);background:none;color:var(--mut);cursor:pointer}
+.cdots button[aria-current=true]{color:#060912;background:linear-gradient(90deg,var(--b1),var(--b2));border-color:transparent}
+.cprog{height:3px;border-radius:2px;background:var(--rule);margin-top:12px;overflow:hidden}.cprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--b1),var(--b2))}
+.cprog i.run{animation:cp 7s linear}
+@keyframes cp{to{width:100%}}
+.ben svg{width:100%;height:96px;display:block;margin-bottom:12px}
+.flow{stroke-dasharray:6 8;animation:fl 1.6s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-28}}
+.blink{animation:bk 2.4s ease-in-out infinite}
+@keyframes bk{50%{opacity:.25}}
+.steps2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.st2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:center;border:1px solid var(--rule);border-radius:18px;padding:18px;background:var(--bg);transition:border-color .25s,transform .25s}
+.st2:hover{border-color:var(--b1);transform:translateY(-3px)}
+.st2 svg{width:100%;height:150px;display:block;border-radius:12px;background:radial-gradient(circle at 50% 40%,#0e1624,#07090d 75%)}
+.st2 i{font:700 34px "Space Grotesk",sans-serif;font-style:normal;color:transparent;-webkit-text-stroke:1px var(--b1)}
+.st2 h3{margin:2px 0 6px}
+.st2 p{color:var(--mut);font-size:15px;margin:0}
+.road{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.road::before{content:"";position:absolute;left:16%;right:16%;top:13px;height:2px;background:linear-gradient(90deg,var(--b1),var(--b2),rgba(181,123,255,.2))}
+.vc{position:relative;text-align:left}
+.vc .ph{display:flex;align-items:center;gap:10px;font:600 14px Inter,sans-serif;margin-bottom:14px;justify-content:center}
+.vc .ph span{width:28px;height:28px;border-radius:50%;display:grid;place-content:center;background:var(--bg);border:2px solid var(--b1);font-size:13px}
+.vc.now .ph span{background:var(--b1);color:#060912;box-shadow:0 0 16px var(--b1)}
+.vc .box{border:1px solid var(--rule);border-radius:16px;padding:18px;background:linear-gradient(135deg,rgba(62,166,255,.09),rgba(181,123,255,.06));height:calc(100% - 42px);transition:transform .25s,border-color .25s}
+.vc .box:hover{transform:translateY(-4px);border-color:var(--b2)}
+.vc svg{width:100%;height:130px;display:block;margin-bottom:12px}
+.vc b{display:block;font:500 19px "Space Grotesk",sans-serif;margin-bottom:6px}
+.vc p{margin:0;color:var(--mut);font-size:15px}
+.cbtn{margin-top:14px}
+.cwrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s}
+.cwrap.open{grid-template-rows:1fr}
+.cwrap>div{overflow:hidden}
+@media(max-width:900px){.steps2{grid-template-columns:minmax(0,1fr)}.mon,.two,.bts{grid-template-columns:minmax(0,1fr)}.steps,.bens,.vis{grid-template-columns:repeat(2,minmax(0,1fr))}.tx{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.st2{grid-template-columns:minmax(0,1fr)}.road{grid-template-columns:minmax(0,1fr)}.road::before{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps,.bens,.vis,.opts{grid-template-columns:minmax(0,1fr)}.screen{height:330px}.card .top{grid-template-columns:minmax(0,1fr) 110px}.card canvas{width:110px;height:130px}.drop{grid-template-columns:minmax(0,1fr)}.wait{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:7.5em minmax(0,1fr) 3em;font-size:14px}.row>:nth-child(4){display:none}.why{grid-template-columns:7.5em minmax(0,1fr)}.why-h{margin-left:8em}.prof{grid-template-columns:7em minmax(0,1fr)}.opt.act{transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="logo" href="#home"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="none" stroke="#3ea6ff" stroke-width="1.5"/><path d="M5 15 Q9 7 13 13 T21 11" fill="none" stroke="#b57bff" stroke-width="2" stroke-linecap="round"/><circle cx="13" cy="13" r="2.4" fill="#ff4d5e"/></svg><span>Brainm<b>App</b></span></a>
+  <a class="l" href="#why">Why both</a><a class="l" href="#biotypes">Biotypes</a><a class="l" href="#how">How it works</a><a class="l" href="#vision">Vision</a>
+  <a class="cta sm" href="#assess">Start assessment</a>
+</div></nav>
+
+<!-- ================= LANDING ================= -->
+<div class="view" id="v-home">
+<section class="hero" id="home">
+  <canvas id="heroCv" aria-hidden="true"></canvas>
+  <div class="in band">
+    <div class="txt">
+      <h1>Same anxiety.<br><span class="grad">Different brains.</span></h1>
+      <p class="sub" style="margin-top:20px">Two patients can share a diagnosis and still be wired in very different ways. BrainmApp reads a brain's structure and function together and turns them into one clear, explainable profile in seconds.</p>
+      <div class="acts"><a class="cta" href="#assess">Start assessment →</a><a class="ghost" href="#biotypes">Meet the biotypes</a></div>
+      <div class="stats" id="stats">
+        <div><b data-n="183">0</b><small>brain regions</small></div>
+        <div><b data-n="8">0</b><small>networks</small></div>
+        <div><b data-n="136">0</b><small>reference brains</small></div>
+        <div><b data-n="3" data-s=" s">0</b><small>to a profile</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="why"><div class="in">
+  <h2>Wiring alone is half the story.</h2>
+  <p class="sub">Structural and functional scans each answer a different question. BrainmApp's value comes from reading them together.</p>
+  <div class="mon">
+    <div class="screen"><canvas id="monCv" aria-label="Interactive brain network: click a region to explore it" role="img"></canvas>
+      <div class="pill" id="pill">Come closer: hover over the brain</div>
+      <div class="node" id="node" hidden></div>
+    </div>
+    <div>
+      <div class="car" id="car" tabindex="0" aria-label="Structure, function and coupling">
+        <article class="slide" data-m="structure"><svg viewBox="0 0 320 120" aria-hidden="true"><g stroke="#3ea6ff" stroke-width="3" fill="none"><path d="M20 90 C80 20,150 20,200 60 S290 100,300 30"/><path d="M20 40 C90 70,160 100,240 90 S290 60,300 90" opacity=".6"/></g><g fill="none" stroke="#e8f4ff" stroke-width="3"><path class="flow" d="M20 90 C80 20,150 20,200 60 S290 100,300 30"/></g><g fill="#3ea6ff"><circle cx="20" cy="90" r="7"/><circle cx="300" cy="30" r="7"/><circle cx="20" cy="40" r="7"/><circle cx="300" cy="90" r="7"/><circle cx="200" cy="60" r="6"/></g></svg>
+          <span class="k">Diffusion MRI (DTI)</span><h3>Structure: the roads</h3><p>White-matter tracts physically link 183 regions. Structure shows which roads exist, not whether anyone drives on them.</p></article>
+        <article class="slide" data-m="function"><svg viewBox="0 0 320 120" aria-hidden="true"><g fill="none" stroke-width="3" stroke-linecap="round"><path d="M10 40 Q30 10 50 40 T90 40 T130 40 T170 40 T210 40 T250 40 T290 40 T330 40" stroke="#b57bff"/><path d="M10 85 Q30 55 50 85 T90 85 T130 85 T170 85 T210 85 T250 85 T290 85 T330 85" stroke="#ff6bcb"/></g><g fill="#fff"><circle class="blink" cx="50" cy="40" r="5"/><circle class="blink" cx="50" cy="85" r="5"/><circle class="blink" cx="210" cy="40" r="5"/><circle class="blink" cx="210" cy="85" r="5"/></g><text x="300" y="66" fill="#a9d2f5" font-size="13" text-anchor="end">in sync</text></svg>
+          <span class="k">Resting-state fMRI</span><h3>Function: the traffic</h3><p>Regions whose activity rises and falls together form networks. Function shows where traffic flows, not which road carries it.</p></article>
+        <article class="slide" data-m="coupling"><svg viewBox="0 0 320 120" aria-hidden="true"><line x1="20" y1="100" x2="300" y2="100" stroke="#3a4556"/><line x1="20" y1="100" x2="20" y2="10" stroke="#3a4556"/><g fill="#3ea6ff"><circle cx="45" cy="88" r="5"/><circle cx="80" cy="80" r="5"/><circle cx="110" cy="70" r="5"/><circle cx="140" cy="72" r="5"/><circle cx="170" cy="55" r="5"/><circle cx="205" cy="48" r="5"/><circle cx="235" cy="36" r="5"/><circle cx="270" cy="24" r="5"/></g><line x1="35" y1="92" x2="285" y2="20" stroke="#b57bff" stroke-width="3"/><text x="300" y="118" fill="#a9d2f5" font-size="12" text-anchor="end">roads →</text><text x="28" y="14" fill="#a9d2f5" font-size="12">traffic</text><text x="292" y="58" fill="#fff" font-size="16" font-weight="700" text-anchor="end">r = 0.42</text></svg>
+          <span class="k">Structure × function</span><h3>Coupling: do they agree?</h3><p>BrainmApp compares the two, region by region. Where roads and traffic match, coupling is high; the pattern across networks separates the biotypes.</p></article>
+      </div>
+      <div class="cnav"><button class="ar" id="prev" type="button" aria-label="Previous">←</button><div class="cdots" id="cdots"><button type="button">Structure</button><button type="button">Function</button><button type="button">Coupling</button></div><button class="ar" id="next" type="button" aria-label="Next">→</button></div>
+      <div class="cprog"><i id="cprog"></i></div>
+    </div>
+  </div>
+  <div class="bens">
+    <div class="ben"><svg viewBox="0 0 260 96" aria-hidden="true"><g><rect x="10" y="14" width="56" height="56" rx="4" fill="#3ea6ff" opacity=".25"/><rect x="10" y="38" width="56" height="8" fill="#3ea6ff"/><rect x="80" y="14" width="56" height="56" rx="4" fill="#b57bff" opacity=".25"/><rect x="80" y="38" width="56" height="8" fill="#b57bff"/></g><path class="flow" d="M142 42 H190" stroke="#eef2f7" stroke-width="3" fill="none"/><g><rect x="200" y="10" width="14" height="64" rx="3" fill="#212833"/><rect x="200" y="30" width="14" height="44" rx="3" fill="url(#gg1)"/><rect x="224" y="10" width="14" height="64" rx="3" fill="#212833"/><rect x="224" y="46" width="14" height="28" rx="3" fill="url(#gg1)"/></g><defs><linearGradient id="gg1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3ea6ff"/><stop offset="1" stop-color="#b57bff"/></linearGradient></defs><text x="38" y="90" fill="#a9d2f5" font-size="11" text-anchor="middle">DTI</text><text x="108" y="90" fill="#a9d2f5" font-size="11" text-anchor="middle">fMRI</text><text x="219" y="90" fill="#a9d2f5" font-size="11" text-anchor="middle">coupling</text></svg><b class="grad">2 → 1</b><p>Two scans become one number per region: how well its roads and its traffic agree.</p></div>
+    <div class="ben"><svg viewBox="0 0 260 96" aria-hidden="true" id="wbSvg"></svg><b class="grad">Whole brain</b><p>Coupling reflects the system, not a single hotspot, so small differences across networks become visible.</p></div>
+    <div class="ben"><svg viewBox="0 0 260 96" aria-hidden="true"><g><rect x="20" y="14" width="96" height="10" rx="3" fill="#b57bff"/><rect x="20" y="32" width="70" height="10" rx="3" fill="#b57bff" opacity=".7"/><rect x="20" y="50" width="42" height="10" rx="3" fill="#3ea6ff" opacity=".7"/><rect x="20" y="68" width="24" height="10" rx="3" fill="#3ea6ff" opacity=".5"/></g><g fill="none" stroke="#eef2f7" stroke-width="3"><circle cx="170" cy="42" r="26"/><line x1="189" y1="61" x2="214" y2="86" stroke-linecap="round"/></g><circle cx="170" cy="42" r="22" fill="rgba(62,166,255,.15)"/><text x="170" y="48" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">why?</text><text x="250" y="30" fill="#a9d2f5" font-size="11" text-anchor="end">confidence</text><rect x="222" y="38" width="28" height="6" rx="3" fill="#212833"/><rect x="222" y="38" width="18" height="6" rx="3" fill="#3ea6ff"/></svg><b class="grad">Explainable</b><p>Every result shows which networks drove it and how certain it is. No black box.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="biotypes"><div class="in">
+  <h2>Two poles of one spectrum.</h2>
+  <p class="sub">In 136 healthy adults, coupling patterns leaned toward one of two poles. Tap a card to see what we observed.</p>
+  <div class="bts">
+    <button class="card c1" aria-expanded="false" type="button">
+      <div class="top"><div><span class="num">BIOTYPE 1 · 77 PEOPLE</span><h3>Sensory-weighted</h3><p>Coupling is relatively strong in visual, somatomotor, attention and limbic networks.</p></div><canvas data-b="0" aria-hidden="true"></canvas></div>
+      <div class="prof" data-b="0"></div>
+      <div class="more"><div><ul><li>Control and default-mode networks show relatively weaker coupling.</li><li>Trend: slightly more self-blame, slightly less reappraisal and acceptance (exploratory).</li><li>No difference in anxiety level from Biotype 2.</li></ul></div></div>
+      <span class="hint">Tap for details</span>
+    </button>
+    <button class="card c2" aria-expanded="false" type="button">
+      <div class="top"><div><span class="num">BIOTYPE 2 · 59 PEOPLE</span><h3>Control-weighted</h3><p>Coupling is relatively strong in the executive control and default-mode networks.</p></div><canvas data-b="1" aria-hidden="true"></canvas></div>
+      <div class="prof" data-b="1"></div>
+      <div class="more"><div><ul><li>These networks support reappraisal: looking at a situation from a new angle.</li><li>Trend: slightly more reappraisal, acceptance and positive reframing (exploratory).</li><li>No difference in anxiety level from Biotype 1.</li></ul></div></div>
+      <span class="hint">Tap for details</span>
+    </button>
+  </div>
+  <div class="fanbox">
+    <h3>136 brains on one spectrum</h3>
+    <div class="fan" id="fanHome"></div>
+    <div class="legend"><span><i style="background:var(--b1)"></i>Biotype 1</span><span><i style="background:var(--b2)"></i>Biotype 2</span><span><i style="border:1.5px solid var(--mut)"></i>Between the poles, low confidence</span></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="how"><div class="in">
+  <h2>From two matrices to one profile.</h2>
+  <div class="steps2">
+    <div class="st2"><svg viewBox="0 0 260 150" aria-hidden="true"><g><rect x="30" y="20" width="70" height="70" rx="6" fill="#3ea6ff" opacity=".22"/><rect x="30" y="20" width="70" height="70" rx="6" fill="none" stroke="#3ea6ff"/><rect x="40" y="30" width="20" height="20" fill="#3ea6ff" opacity=".6"/><rect x="70" y="60" width="20" height="20" fill="#3ea6ff" opacity=".6"/><rect x="160" y="20" width="70" height="70" rx="6" fill="#b57bff" opacity=".22"/><rect x="160" y="20" width="70" height="70" rx="6" fill="none" stroke="#b57bff"/><rect x="170" y="30" width="20" height="20" fill="#b57bff" opacity=".6"/><rect x="200" y="60" width="20" height="20" fill="#b57bff" opacity=".6"/></g><path class="flow" d="M65 98 V118 H195 V98" fill="none" stroke="#eef2f7" stroke-width="2"/><rect x="95" y="110" width="70" height="26" rx="13" fill="url(#gg2)"/><text x="130" y="127" fill="#060912" font-size="12" font-weight="700" text-anchor="middle">browser</text><defs><linearGradient id="gg2"><stop offset="0" stop-color="#3ea6ff"/><stop offset="1" stop-color="#b57bff"/></linearGradient></defs></svg>
+      <div><i>01</i><h3>Upload</h3><p>Structural (DTI) and functional (fMRI) connectivity matrices, 183 × 183. Files never leave the browser.</p></div></div>
+    <div class="st2"><svg viewBox="0 0 260 150" aria-hidden="true"><line x1="30" y1="125" x2="235" y2="125" stroke="#3a4556"/><line x1="30" y1="125" x2="30" y2="15" stroke="#3a4556"/><g fill="#3ea6ff"><circle cx="50" cy="110" r="5"/><circle cx="75" cy="102" r="5"/><circle cx="95" cy="92" r="5"/><circle cx="120" cy="88" r="5"/><circle cx="145" cy="70" r="5"/><circle cx="170" cy="62" r="5"/><circle cx="195" cy="45" r="5"/><circle cx="220" cy="32" r="5"/></g><line x1="40" y1="115" x2="228" y2="26" stroke="#b57bff" stroke-width="3"/><text x="232" y="146" fill="#a9d2f5" font-size="11" text-anchor="end">structural rank</text><text x="36" y="12" fill="#a9d2f5" font-size="11">functional rank</text></svg>
+      <div><i>02</i><h3>Couple</h3><p>For each region, its structural and functional rows are compared with a Spearman correlation: one coupling value per region.</p></div></div>
+    <div class="st2"><svg viewBox="0 0 260 150" aria-hidden="true" id="cmpSvg"></svg>
+      <div><i>03</i><h3>Compare</h3><p>Regions are grouped into 8 networks and each network is placed as a percentile among 136 healthy reference brains.</p></div></div>
+    <div class="st2"><svg viewBox="0 0 260 150" aria-hidden="true" id="expSvg"></svg>
+      <div><i>04</i><h3>Explain</h3><p>The nearest biotype, a confidence score and the networks that drove the result are shown together.</p></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="vision"><div class="in">
+  <h2>Future vision</h2>
+  <p class="sub">A quick, transparent picture of how an individual brain is wired, so anxiety care can move from one-size-fits-all toward treatment matched to the person.</p>
+  <div class="road">
+    <div class="vc now"><div class="ph"><span>1</span>Today</div><div class="box"><svg viewBox="0 0 260 130" aria-hidden="true"><rect x="40" y="14" width="180" height="104" rx="10" fill="#0d1118" stroke="#3ea6ff"/><rect x="40" y="14" width="180" height="16" rx="8" fill="#212833"/><g fill="#3ea6ff"><circle cx="70" cy="70" r="4"/><circle cx="82" cy="58" r="4"/><circle cx="94" cy="76" r="4"/><circle cx="104" cy="62" r="4"/></g><g fill="#b57bff"><circle cx="150" cy="66" r="4"/><circle cx="162" cy="78" r="4"/><circle cx="174" cy="60" r="4"/><circle cx="186" cy="72" r="4"/></g><line x1="128" y1="40" x2="128" y2="100" stroke="#ff4d5e" stroke-width="2.5"/><line x1="60" y1="100" x2="200" y2="100" stroke="#a9d2f5"/></svg><b>Research prototype</b><p>Biotype, confidence and network profile from two matrices, computed privately in the browser.</p></div></div>
+    <div class="vc"><div class="ph"><span>2</span>Next</div><div class="box"><svg viewBox="0 0 260 130" aria-hidden="true"><rect x="70" y="16" width="120" height="106" rx="10" fill="#0d1118" stroke="#b57bff"/><rect x="104" y="8" width="52" height="18" rx="6" fill="#212833" stroke="#b57bff"/><g stroke="#a9d2f5" stroke-width="3" stroke-linecap="round"><line x1="88" y1="50" x2="160" y2="50"/><line x1="88" y1="72" x2="150" y2="72"/><line x1="88" y1="94" x2="140" y2="94"/></g><circle cx="200" cy="92" r="24" fill="#07090d" stroke="#3ea6ff" stroke-width="3"/><path d="M188 92 l9 9 l16 -18" fill="none" stroke="#3ea6ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Clinical validation</b><p>Testing the spectrum in people diagnosed with anxiety, and whether position predicts response to different therapies.</p></div></div>
+    <div class="vc"><div class="ph"><span>3</span>Future</div><div class="box"><svg viewBox="0 0 260 130" aria-hidden="true" id="cohSvg"></svg><b>Cohort analysis, built with clinicians</b><p>Many brains in, one table out for research teams, with a report shaped together with psychiatrists and neurologists.</p></div></div>
+  </div>
+</div></section>
+
+<section class="band ctaband"><div class="in">
+  <h2>See a brain's profile for yourself.</h2>
+  <p class="sub">Use a sample brain or upload your own matrices. Nothing is stored.</p>
+  <a class="cta" href="#assess">Start assessment →</a>
+</div></section>
+</div>
+
+<!-- ================= ASSESSMENT ================= -->
+<div class="view" id="v-assess" hidden>
+<section class="band"><div class="in">
+  <h2>Assessment</h2>
+  <div class="track" id="track"><span data-s="0">1 · Upload</span><span data-s="1">2 · Analyse</span><span data-s="2">3 · Results</span><span data-s="3">4 · Treatment</span></div>
+
+  <div class="panel" id="upPanel">
+    <h3>Choose a sample brain or upload two matrices</h3>
+    <div class="load" id="samples"></div>
+    <div class="drop" id="drop">
+      <label for="fSC"><b>Structural connectivity (DTI)</b>183×183 matrix<input type="file" id="fSC" accept=".csv,.txt,.tsv"><span class="pick"><u>Choose file</u><i id="nSC">No file selected</i></span></label>
+      <label for="fFC"><b>Functional connectivity (fMRI)</b>183×183 matrix<input type="file" id="fFC" accept=".csv,.txt,.tsv"><span class="pick"><u>Choose file</u><i id="nFC">No file selected</i></span></label>
+    </div>
+    <p class="note" style="margin-top:8px">Files are processed inside this browser and never sent anywhere. You can drag both files onto the box at once.</p>
+    <div class="err" id="err" role="alert"></div>
+    <div class="wait" id="wait" hidden>
+      <canvas id="waitCv" aria-hidden="true"></canvas>
+      <div>
+        <h3 id="waitH">Analysis started…</h3>
+        <div class="bar0"><i id="prog"></i></div>
+        <div class="status" id="status" aria-live="polite"></div>
+        <button class="cta pulse" id="showBtn" type="button" hidden>Show me →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="results" hidden>
+    <div class="panel rise" style="margin-top:22px">
+      <div class="res-h">
+        <div class="badge"><div class="bn grad" id="rNum">1</div><div><small id="rWho">Sample A</small><h2 id="rName">Sensory-weighted</h2></div></div>
+        <div class="ring" title="Confidence score"><svg viewBox="0 0 108 108"><circle cx="54" cy="54" r="45" stroke="#212833"/><circle class="v" id="ringV" cx="54" cy="54" r="45" stroke="url(#rg)" stroke-dasharray="282.7" stroke-dashoffset="282.7"/><defs><linearGradient id="rg"><stop offset="0" stop-color="#3ea6ff"/><stop offset="1" stop-color="#b57bff"/></linearGradient></defs></svg><div><span id="rConf">0.00</span><small>confidence</small></div></div>
+        <div class="kpi"><b id="rAxis">–</b><small>spectrum position (0 → 1)</small></div>
+        <div class="kpi"><b id="rGlob">–</b><small>overall coupling percentile</small></div>
+      </div>
+      <p class="explain" id="rExplain"></p>
+      <div class="two">
+        <div class="brainbox"><canvas id="meCv" role="img" aria-label="This person's coupling in each brain region, top view"></canvas><span class="cap">This brain · coupling per region, top view</span><span class="scale"></span></div>
+        <div class="fanbox" style="margin-top:0"><h3>Where this brain sits</h3><div class="fan" id="fanMe"></div><div class="legend"><span><i style="background:var(--b1)"></i>Biotype 1</span><span><i style="background:var(--b2)"></i>Biotype 2</span><span><i style="background:var(--me);border-radius:1px;width:3px;height:12px"></i>This person</span></div></div>
+      </div>
+      <div class="two" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
+        <div><h3>Network percentile profile</h3><p class="note">Ticks: 136 healthy people. Band: middle half. Red: this person. Values are relative to the person's own average.</p>
+          <div class="row h"><span>Network</span><span>Reference</span><span class="pc">%ile</span><span>Reading</span></div><div id="rows"></div></div>
+        <div><h3>Why this biotype?</h3><p class="note">Which pole each network pushed the decision toward.</p><div class="why-h"><span>← Biotype 1</span><span>Biotype 2 →</span></div><div class="why" id="whyBars"></div></div>
+      </div>
+      <details><summary>How was this computed?</summary><p>For each of 183 regions, the structural and functional connection profiles were compared with a Spearman correlation. Regions were averaged into 8 networks, the person's own mean was subtracted, and the pattern was z-scored against 136 healthy adults (MPI-LEMON). The biotype is the nearer of two cluster centres; confidence = 1 − (nearer distance ÷ farther distance).</p></details>
+      <details><summary>How certain is this?</summary><p>The two biotypes are poles of a continuum, not sharp categories (silhouette 0.15). About 15% of reference brains fall between the poles. A confidence below 0.10 means the profile should be read as "in between".</p></details>
+      <p class="disc">BrainmApp offers suggestions only. The physician's clinical judgement is decisive; these results are not a diagnosis and do not constitute a final decision.</p>
+      <div style="text-align:center;margin-top:20px"><button class="cta" id="treatBtn" type="button">How to treat →</button></div>
+    </div>
+  </div>
+
+  <div id="treat" hidden>
+    <div class="panel rise" style="margin-top:22px">
+      <span class="tag">Hypothesis-based concept · not clinically validated</span>
+      <h2 style="margin-top:12px">Suggested treatment pathway</h2>
+      <div class="opts">
+        <div class="opt" data-o="med"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="22" width="44" height="20" rx="10" fill="none" stroke="#3ea6ff" stroke-width="3" transform="rotate(-35 32 32)"/><line x1="32" y1="18" x2="32" y2="46" stroke="#3ea6ff" stroke-width="3" transform="rotate(-35 32 32)"/></svg><b>Medication</b><small>pharmacological support</small></div>
+        <div class="opt" data-o="ther"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14h30v20H24l-8 7v-7h-6z" fill="none" stroke="#b57bff" stroke-width="3" stroke-linejoin="round"/><path d="M28 38v6h14l8 7v-7h4V24H44" fill="none" stroke="#3ea6ff" stroke-width="3" stroke-linejoin="round"/></svg><b>Therapy</b><small>psychological treatment</small></div>
+        <div class="opt" data-o="both"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="24" cy="32" r="14" fill="none" stroke="#3ea6ff" stroke-width="3"/><circle cx="40" cy="32" r="14" fill="none" stroke="#b57bff" stroke-width="3"/></svg><b>Medication + therapy</b><small>combined approach</small></div>
+      </div>
+      <div id="txBody"></div>
+      <p class="disc">This pathway is a suggestion generated from research hypotheses. Treatment decisions must be made by a physician; the clinician's judgement is decisive and these results are not a definitive decision.</p>
+    </div>
+  </div>
+  <p class="disc">All BrainmApp outputs are suggestions. The physician's decision is decisive.</p>
+</div></section>
+</div>
+
+<footer class="band"><div class="in">
+  <p>Data: MPI-LEMON (Babayan et al., 2019, <i>Scientific Data</i> 6:180308). Connectivity matrices: BHA2, Zenodo doi:10.5281/zenodo.8158914 (CC BY 4.0). Network atlas: Schaefer et al. (2018), Yeo et al. (2011). BrainmApp is a research prototype, not a medical device.</p>
+  <button class="ghost cbtn" id="cbtn" type="button" aria-expanded="false" aria-controls="cwrap">Contact the researcher</button>
+  <div class="cwrap" id="cwrap"><div><div class="contact"><span>Doğa Tabanlı</span><a href="mailto:doga.tabanli@gmail.com">doga.tabanli@gmail.com</a><a href="https://www.linkedin.com/in/do%C4%9Fa-tabanl%C4%B1-937286400" target="_blank" rel="noopener">LinkedIn</a></div></div></div>
+</div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const NET = {"Görsel":"Visual","Duyusal-motor":"Somatomotor","Dorsal dikkat":"Dorsal attention","Salience / ventral dikkat":"Salience","Limbik":"Limbic","Yürütücü kontrol":"Control","Varsayılan mod":"Default mode","Subkortikal":"Subcortical"};
+const NCOL = ["#3ea6ff","#4fd1c5","#7ee0a0","#ffd166","#ff9f5a","#b57bff","#ff6bcb","#8899ff"];
+const net = a => NET[a] || a;
+const fmt = (x, d=2) => x.toFixed(d);
+const ord = n => n + ((n%100>10&&n%100<14) ? "th" : ({1:"st",2:"nd",3:"rd"}[n%10] || "th"));
+let M = null;
+
+/* ---------- colour scale for coupling ---------- */
+const STOPS = [[27,58,107],[62,166,255],[181,123,255],[255,255,255]];
+function ccol(v, a=1){ const t = Math.max(0, Math.min(1, (v+.05)/.6))*(STOPS.length-1), i = Math.min(STOPS.length-2, Math.floor(t)), f = t-i;
+  const c = STOPS[i].map((x,k)=>Math.round(x+(STOPS[i+1][k]-x)*f)); return `rgba(${c[0]},${c[1]},${c[2]},${a})`; }
+function hexA(h, a){ const n = parseInt(h.slice(1),16); return `rgba(${n>>16},${(n>>8)&255},${n&255},${a})`; }
+
+/* ---------- brain network renderer (top view of 183 real region centres) ---------- */
+let EDGES = null;
+function buildEdges(){
+  const P = M.xyz, E = new Set(); let s = 2204; const rnd = () => (s = s*16807 % 2147483647)/2147483647;
+  P.forEach((p,i)=>{ const d = P.map((q,j)=>[j, (p[0]-q[0])**2+(p[1]-q[1])**2+(p[2]-q[2])**2]).sort((a,b)=>a[1]-b[1]);
+    for (let k=1;k<=3;k++){ const j=d[k][0]; E.add(i<j?i+"-"+j:j+"-"+i); }
+    const same = M.bolge_ag.map((g,j)=>g===M.bolge_ag[i]&&j!==i?j:-1).filter(j=>j>=0);
+    if (rnd()<.5 && same.length){ const j = same[Math.floor(rnd()*same.length)]; E.add(i<j?i+"-"+j:j+"-"+i); } });
+  EDGES = [...E].map(e=>e.split("-").map(Number));
+}
+function brain(cv, o){
+  const ctx = cv.getContext("2d"), P = M.xyz; let W=0, H=0, raf=0, vis=true, mouse=null;
+  const st = {mode:o.mode||"coupling", vals:o.vals||M.bolge_uyum_ort, colors:o.colors||null, particles:[], hov:-1, sel:-1};
+  for (let k=0;k<(o.particles??70);k++) st.particles.push({e:Math.floor(Math.random()*EDGES.length), t:Math.random(), v:.004+Math.random()*.008});
+  const xs=P.map(p=>p[0]), ys=P.map(p=>p[1]), x0=Math.min(...xs), x1=Math.max(...xs), y0=Math.min(...ys), y1=Math.max(...ys);
+  let sc=1, ox=0, oy=0;
+  function size(){ const r = cv.getBoundingClientRect(), d = devicePixelRatio||1; W=r.width; H=r.height; cv.width=W*d; cv.height=H*d; ctx.setTransform(d,0,0,d,0,0);
+    const pad = o.pad ?? 30; sc = Math.min((W-2*pad)/(x1-x0), (H-2*pad)/(y1-y0)); ox = (o.cx ?? .5)*W - (x0+x1)/2*sc; oy = H/2 + (y0+y1)/2*sc; }
+  const X = p => ox + p[0]*sc, Y = p => oy - p[1]*sc;
+  function frame(t){
+    if (W<40 || H<40) return;
+    ctx.clearRect(0,0,W,H);
+    const m = st.mode, cx = ox+(x0+x1)/2*sc, cy = oy-(y0+y1)/2*sc;
+    ctx.strokeStyle = "rgba(169,210,245,.10)"; ctx.lineWidth = 1.2;
+    for (const sgn of [-1,1]){ ctx.beginPath(); ctx.ellipse(cx+sgn*(x1-x0)*sc*.255, cy, (x1-x0)*sc*.29, (y1-y0)*sc*.56, 0, 0, 7); ctx.stroke(); }
+    ctx.lineWidth = m==="structure" ? 1.1 : .7;
+    for (const [i,j] of EDGES){ ctx.strokeStyle = m==="structure" ? "rgba(62,166,255,.38)" : "rgba(120,140,200,.10)";
+      ctx.beginPath(); ctx.moveTo(X(P[i]),Y(P[i])); ctx.lineTo(X(P[j]),Y(P[j])); ctx.stroke(); }
+    if (m!=="function") for (const q of st.particles){ q.t += RM?0:q.v; if (q.t>1){ q.t=0; q.e=Math.floor(Math.random()*EDGES.length);}
+      const [i,j]=EDGES[q.e], x=X(P[i])+(X(P[j])-X(P[i]))*q.t, y=Y(P[i])+(Y(P[j])-Y(P[i]))*q.t;
+      ctx.fillStyle = m==="structure" ? "rgba(220,240,255,.9)" : "rgba(205,182,255,.85)"; ctx.beginPath(); ctx.arc(x,y,1.6,0,7); ctx.fill(); }
+    P.forEach((p,i)=>{ const g = M.bolge_ag[i]; let r = 3.2, c;
+      if (m==="structure"){ c = "rgba(150,200,255,.9)"; }
+      else if (m==="function"){ const a = .25+.75*Math.max(0,Math.sin(t/650 + g*0.8)); c = hexA(NCOL[g], a); r = 2.5+3*a; }
+      else { const v = st.colors ? null : st.vals[i]; c = st.colors ? st.colors[i] : ccol(v); r = st.colors ? 4 : 2.6+Math.max(0,v)*8; }
+      if (mouse && Math.hypot(mouse[0]-X(p), mouse[1]-Y(p)) < 40) r += 2.5;
+      ctx.fillStyle = c; ctx.shadowColor = c; ctx.shadowBlur = o.glow ?? 8; ctx.beginPath(); ctx.arc(X(p),Y(p),r,0,7); ctx.fill(); ctx.shadowBlur = 0;
+      if (i===st.sel || i===st.hov){ ctx.strokeStyle = i===st.sel ? "#ff4d5e" : "#ffffff"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(X(p),Y(p),r+6+(i===st.sel?2*Math.sin(t/200):0),0,7); ctx.stroke(); } });
+    if (o.label !== false && mouse){ let best=-1, bd=18; P.forEach((p,i)=>{ const d=Math.hypot(mouse[0]-X(p), mouse[1]-Y(p)); if(d<bd){bd=d;best=i;} });
+      if (best>=0){ const txt = net(M.aglar[M.bolge_ag[best]]) + (m==="coupling"&&!st.colors ? ` · r = ${fmt(st.vals[best])}` : "");
+        ctx.font = "500 13px Inter,sans-serif"; const w = ctx.measureText(txt).width+14, bx = Math.min(W-w-4, X(P[best])+10), by = Math.max(4, Y(P[best])-30);
+        ctx.fillStyle = "rgba(7,9,13,.9)"; ctx.fillRect(bx,by,w,22); ctx.fillStyle = "#eef2f7"; ctx.fillText(txt, bx+7, by+15); } }
+  }
+  function loop(t){ frame(t); if (!RM && vis) raf = requestAnimationFrame(loop); }
+  const ro = new ResizeObserver(()=>{ size(); if (RM || !vis) frame(0); }); ro.observe(cv);
+  const io = new IntersectionObserver(es=>{ vis = es[0].isIntersecting; cancelAnimationFrame(raf); if (vis) raf = requestAnimationFrame(loop); }); io.observe(cv);
+  const host = o.hover || cv;
+  function near(){ if (!mouse) return -1; let best=-1, bd=16; P.forEach((p,i)=>{ const d=Math.hypot(mouse[0]-X(p), mouse[1]-Y(p)); if(d<bd){bd=d;best=i;} }); return best; }
+  host.addEventListener("pointermove", e=>{ const r = cv.getBoundingClientRect(); mouse=[e.clientX-r.left, e.clientY-r.top];
+    if (o.onHover){ const h = near(); if (h!==st.hov){ st.hov = h; o.onHover(h); cv.style.cursor = h>=0 ? "pointer" : ""; } } if (RM) frame(0); });
+  host.addEventListener("pointerleave", ()=>{ mouse=null; if (o.onHover){ st.hov=-1; o.onHover(-1); } if (RM) frame(0); });
+  if (o.onPick) cv.addEventListener("click", ()=>{ const h = near(); if (h>=0){ st.sel = h; o.onPick(h); if (RM) frame(0); } });
+  return { set(k,v){ st[k]=v; if (RM||!vis) frame(0); } };
+}
+
+/* ---------- analysis (same maths as the Python pipeline) ---------- */
+function ranks(a){ const o = a.map((v,i)=>[v,i]).sort((x,y)=>x[0]-y[0]); const r = new Array(a.length);
+  for (let i=0;i<o.length;){ let j=i; while(j+1<o.length && o[j+1][0]===o[i][0]) j++; const avg=(i+j+2)/2; for(let k=i;k<=j;k++) r[o[k][1]]=avg; i=j+1; } return r; }
+function pearson(a,b){ const n=a.length; let ma=0,mb=0; for(let i=0;i<n;i++){ma+=a[i];mb+=b[i];} ma/=n; mb/=n;
+  let sab=0,saa=0,sbb=0; for(let i=0;i<n;i++){const x=a[i]-ma,y=b[i]-mb; sab+=x*y; saa+=x*x; sbb+=y*y;} return sab/Math.sqrt(saa*sbb); }
+function parse(text, name){ let t = text.trim(); if (t.includes(";")) t = t.replace(/,/g, ".");
+  const v = t.split(/[\s,;]+/).filter(Boolean).map(Number);
+  if (v.length !== 183*183 || v.some(x=>!Number.isFinite(x))) throw new Error(`${name}: expected 183×183 = 33,489 numbers, found ${v.length}. BrainmApp works with matrices built on the BHA2 iPA_183 atlas.`);
+  const m=[]; for(let i=0;i<183;i++) m.push(v.slice(i*183,(i+1)*183)); return m; }
+function analyse(SC, FC){
+  const u = [];
+  for (let i=0;i<183;i++){ const a=[],b=[]; for (let j=0;j<183;j++) if (j!==i && SC[i][j]>0){ a.push(SC[i][j]); b.push(FC[i][j]); }
+    u.push(a.length>2 ? pearson(ranks(a),ranks(b)) : NaN); }
+  if (u.some(Number.isNaN)) throw new Error("Some regions have no structural connections; the structural and functional files may be swapped.");
+  const K = M.aglar.length, L = Array(K).fill(0), n = Array(K).fill(0);
+  M.bolge_ag.forEach((g,i)=>{L[g]+=u[i]; n[g]++;}); for (let k=0;k<K;k++) L[k]/=n[k];
+  const g = L.reduce((s,x)=>s+x,0)/K, d = L.map(x=>x-g), z = d.map((x,k)=>(x-M.ortalama[k])/M.std[k]);
+  const [C1,C2] = M.merkezler, dist = C => Math.sqrt(z.reduce((s,x,k)=>s+(x-C[k])**2,0)), d1 = dist(C1), d2 = dist(C2);
+  const ex = C2.map((c,k)=>c-C1[k]), ee = ex.reduce((s,x)=>s+x*x,0), axis = z.reduce((s,x,k)=>s+(x-C1[k])*ex[k],0)/ee;
+  const pct = (v, arr) => 100*(arr.filter(x=>x<v).length + .5*arr.filter(x=>x===v).length)/arr.length;
+  return { u, d, z, g, b: d1<=d2?1:2, conf: 1-Math.min(d1,d2)/Math.max(d1,d2), axis,
+    pc: d.map((x,k)=>pct(x, M.referans.map(r=>r.d[k]))), gpc: pct(g, M.referans.map(r=>r.g)), push: z.map((x,k)=>(x-C1[k])**2-(x-C2[k])**2) };
+}
+
+/* ---------- spectrum infographic ---------- */
+let FX = null;
+function fan(box, withMe){
+  const e = M.referans.map(r=>r.e), lo = Math.min(...e)-.15, hi = Math.max(...e)+.15, bins = {};
+  FX = v => 4 + .92*Math.max(0, Math.min(100, (v-lo)/(hi-lo)*100));
+  const pts = M.referans.slice().sort((a,b)=>Math.abs(a.e-.5)-Math.abs(b.e-.5)).map(r=>{ const bin = Math.round((r.e-lo)/(hi-lo)*100/1.6), h = bins[bin] = (bins[bin]||0)+1; return {r, x:bin*1.6, y:(h-1)*11}; });
+  box.innerHTML = `<div class="dots">${pts.map((p,i)=>`<span class="dot ${p.r.c<.1?"low":"b"+p.r.b}" style="left:${p.x.toFixed(2)}%;bottom:${p.y}px;animation-delay:${(i*6)}ms"></span>`).join("")}</div><div class="axis"></div>`
+    + (withMe ? `<div class="me" style="left:50%"><span>This person</span></div>` : "")
+    + `<div class="pole l"><b style="color:var(--b1)">Biotype 1</b> sensory-weighted</div><div class="pole r"><b style="color:var(--b2)">Biotype 2</b> control-weighted</div>`;
+}
+
+/* ---------- landing ---------- */
+function landing(){
+  brain($("heroCv"), {mode:"coupling", cx: innerWidth>900 ? .72 : .5, pad: 40, particles: 90, hover: $("home")});
+  const DESC = ["Processes what we see.","Body sensation and movement.","Directs attention on purpose, toward goals.","Detects what matters right now and switches between networks; often linked to anxiety.","Emotion- and memory-related cortex.","Planning, flexible control and reappraisal.","Self-reflection, mind-wandering and rumination.","Deep structures such as the thalamus, striatum and amygdala region."];
+  const rankU = M.bolge_uyum_ort.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+  let mon = null;
+  function pick(i){ const g = M.bolge_ag[i], p = M.xyz[i], v = M.bolge_uyum_ort[i], rk = rankU.indexOf(i)+1, nd = $("node");
+    const hemi = Math.abs(p[0])<4 ? "midline" : p[0]<0 ? "left" : "right";
+    nd.innerHTML = `<button class="x" type="button" aria-label="Close">×</button><h4>Region ${i+1}</h4><span class="nt" style="color:${NCOL[g]}">${net(M.aglar[g])} network</span><p>${DESC[g]}</p><dl><dt>Hemisphere</dt><dd>${hemi}</dd><dt>MNI position</dt><dd>${p.map(x=>Math.round(x)).join(", ")}</dd><dt>Mean coupling</dt><dd>r = ${fmt(v)} · rank ${rk} of 183</dd></dl><div class="ncbar"><i style="width:${Math.max(4,(v+.05)/.6*100).toFixed(0)}%"></i></div>`;
+    nd.hidden = false; nd.querySelector(".x").addEventListener("click", ()=>{ nd.hidden = true; mon.set("sel",-1); });
+    $("pill").textContent = "Click another spot to compare"; }
+  mon = brain($("monCv"), {mode:"structure", particles: 80, label: false,
+    onHover: h => { const pl = $("pill"); pl.classList.toggle("hot", h>=0); pl.textContent = h>=0 ? `Click on the spot: ${net(M.aglar[M.bolge_ag[h]])}` : "Come closer: hover over the brain"; },
+    onPick: pick });
+  const car = $("car"), slides = [...car.children], dots = [...$("cdots").children], modes = slides.map(s=>s.dataset.m);
+  let cur = -1, auto = true, timer = 0;
+  function mark(i){ if (i===cur) return; cur = i; mon.set("mode", modes[i]); dots.forEach((d,k)=>d.setAttribute("aria-current", k===i));
+    const pr = $("cprog"); pr.classList.remove("run"); void pr.offsetWidth; if (auto && !RM) pr.classList.add("run"); }
+  function go(i){ i = (i+slides.length)%slides.length; car.scrollTo({left: slides[i].offsetLeft - car.offsetLeft, behavior: RM?"auto":"smooth"}); mark(i); }
+  const stop = () => { auto = false; clearInterval(timer); $("cprog").classList.remove("run"); };
+  dots.forEach((d,k)=>d.addEventListener("click", ()=>{ stop(); go(k); }));
+  $("prev").addEventListener("click", ()=>{ stop(); go(cur-1); }); $("next").addEventListener("click", ()=>{ stop(); go(cur+1); });
+  car.addEventListener("keydown", e=>{ if (e.key==="ArrowRight"){ stop(); go(cur+1); e.preventDefault(); } if (e.key==="ArrowLeft"){ stop(); go(cur-1); e.preventDefault(); } });
+  car.addEventListener("pointerdown", stop); car.addEventListener("wheel", stop, {passive:true});
+  car.addEventListener("scroll", ()=>{ clearTimeout(car._t); car._t = setTimeout(()=>mark(Math.round(car.scrollLeft/car.clientWidth)), 120); });
+  mark(0); timer = setInterval(()=>{ if (auto) go(cur+1); }, 7000);
+  /* small infographics drawn from the real model */
+  const XY = M.xyz, bx = (p,x0,w,y0,h) => [x0 + (p[0]+72)/144*w, y0 + (75-p[1])/185*h];
+  $("wbSvg").innerHTML = XY.map((p,i)=>{ const [x,y] = bx(p,95,70,6,84); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.2" fill="${NCOL[M.bolge_ag[i]]}"/>`; }).join("")
+    + `<text x="20" y="40" fill="#a9d2f5" font-size="11">183</text><text x="20" y="54" fill="#a9d2f5" font-size="11">regions</text><text x="240" y="40" fill="#a9d2f5" font-size="11" text-anchor="end">8</text><text x="240" y="54" fill="#a9d2f5" font-size="11" text-anchor="end">networks</text>`;
+  const ex = (b, k) => { const C = M.merkezler[b]; return C[k]; };
+  $("cmpSvg").innerHTML = M.aglar.map((a,k)=>{ const y = 14+k*16; const ref = M.referans.slice(0,60).map(r=>r.d[k]); const lo = Math.min(...ref), hi = Math.max(...ref);
+      return ref.map(v=>`<line x1="${(70+(v-lo)/(hi-lo)*170).toFixed(1)}" x2="${(70+(v-lo)/(hi-lo)*170).toFixed(1)}" y1="${y}" y2="${y+9}" stroke="rgba(62,166,255,.5)"/>`).join("")
+        + `<rect x="${(70+[.15,.6,.45,.7,.3,.85,.8,.5][k]*170).toFixed(1)}" y="${y-2}" width="4" height="13" rx="2" fill="#ff4d5e"/><text x="64" y="${y+9}" fill="#a9d2f5" font-size="10" text-anchor="end">${net(a).replace("Dorsal attention","Attention").replace("Default mode","Default")}</text>`; }).join("");
+  const e = M.referans.map(r=>r.e), lo = Math.min(...e), hi = Math.max(...e), bins = {};
+  $("expSvg").innerHTML = M.referans.map(r=>{ const b = Math.round((r.e-lo)/(hi-lo)*40), h = bins[b] = (bins[b]||0)+1; return `<circle cx="${(25+b*5.3).toFixed(1)}" cy="${118-h*6}" r="2.6" fill="${r.b===1?"#3ea6ff":"#b57bff"}"/>`; }).join("")
+    + `<line x1="20" y1="124" x2="240" y2="124" stroke="#a9d2f5"/><line x1="92" y1="18" x2="92" y2="124" stroke="#ff4d5e" stroke-width="2.5"/><text x="98" y="28" fill="#ff4d5e" font-size="11" font-weight="600">this person</text><text x="20" y="142" fill="#3ea6ff" font-size="11">Biotype 1</text><text x="240" y="142" fill="#b57bff" font-size="11" text-anchor="end">Biotype 2</text>`;
+  $("cohSvg").innerHTML = Array.from({length:12},(_,k)=>{ const x = 18+(k%4)*24, y = 18+Math.floor(k/4)*34; return `<ellipse cx="${x+9}" cy="${y+12}" rx="9" ry="12" fill="none" stroke="${k%3?"#3ea6ff":"#b57bff"}" stroke-width="2"/>`; }).join("")
+    + `<path class="flow" d="M118 64 H150" stroke="#eef2f7" stroke-width="3" fill="none"/><rect x="158" y="20" width="86" height="90" rx="8" fill="#0d1118" stroke="#a9d2f5"/>`
+    + Array.from({length:5},(_,k)=>`<line x1="166" x2="236" y1="${38+k*15}" y2="${38+k*15}" stroke="#212833"/><rect x="168" y="${31+k*15}" width="${20+((k*37)%40)}" height="7" rx="3" fill="${k%2?"#b57bff":"#3ea6ff"}"/>`).join("")
+    + `<circle cx="214" cy="118" r="0"/>`;
+  $("cbtn").addEventListener("click", ()=>{ const w = $("cwrap"), o = !w.classList.contains("open"); w.classList.toggle("open", o); $("cbtn").setAttribute("aria-expanded", o); $("cbtn").textContent = o ? "Hide contact details" : "Contact the researcher"; });
+  document.querySelectorAll(".card canvas").forEach(cv=>{ const C = M.merkezler[+cv.dataset.b];
+    brain(cv, {mode:"coupling", colors: M.bolge_ag.map(g=>{ const v = C[g]; return v>0 ? hexA(cv.dataset.b==="0"?"#3ea6ff":"#b57bff", Math.min(1,.3+v*.9)) : "rgba(120,130,160,.25)"; }), particles: 0, pad: 8, label: false, glow: 6}); });
+  document.querySelectorAll(".prof").forEach(p=>{ const C = M.merkezler[+p.dataset.b], col = p.dataset.b==="0" ? "var(--b1)" : "var(--b2)";
+    p.innerHTML = M.aglar.map((a,k)=>{ const w = Math.min(50, Math.abs(C[k])*50); return `<span>${net(a)}</span><span class="pb"><s style="background:${C[k]>0?col:"#3a4556"};width:${w}%;left:${C[k]>0?50:50-w}%"></s></span>`; }).join(""); });
+  document.querySelectorAll(".card").forEach(c=>c.addEventListener("click", ()=>c.setAttribute("aria-expanded", c.getAttribute("aria-expanded")!=="true")));
+  fan($("fanHome"), false);
+  document.querySelectorAll("#stats b").forEach(b=>{ const n = +b.dataset.n, s = b.dataset.s||""; if (RM){ b.textContent = n+s; return; }
+    const t0 = performance.now(); const step = t => { const f = Math.min(1,(t-t0)/1400); b.textContent = Math.round(n*(1-(1-f)**3)) + s; if (f<1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
+}
+
+/* ---------- assessment flow ---------- */
+let meBrain = null, waitBrain = null, R = null, who = "";
+function stage(n){ document.querySelectorAll("#track span").forEach(s=>{ const k=+s.dataset.s; s.className = k<n?"ok":k===n?"on":""; }); }
+function word(p){ return p<10?"markedly low":p<25?"below average":p<=75?"typical range":p<=90?"above average":"markedly high"; }
+function start(SCt, FCt, name){
+  $("err").textContent = ""; $("results").hidden = true; $("treat").hidden = true;
+  try { R = analyse(parse(SCt,"Structural file"), parse(FCt,"Functional file")); who = name; }
+  catch(e){ $("err").textContent = e.message; $("wait").hidden = true; stage(0); return; }
+  stage(1); $("wait").hidden = false; $("showBtn").hidden = true; $("waitH").textContent = "Analysis started…";
+  if (!waitBrain) waitBrain = brain($("waitCv"), {mode:"function", particles: 0, pad: 10, label: false});
+  waitBrain.set("mode","function");
+  const msgs = ["Reading structural connectivity…","Reading functional connectivity…","Computing coupling for 183 regions…","Grouping regions into 8 networks…","Comparing with 136 reference brains…","Building the explanation…"];
+  let i = 0; const tick = () => { $("status").textContent = msgs[i]; $("prog").style.width = ((i+1)/msgs.length*100)+"%"; i++;
+    if (i < msgs.length) setTimeout(tick, RM?120:520); else { $("waitH").textContent = "Analysis complete."; $("status").textContent = `${name}: 183 regions, 8 networks, 136 reference brains.`; waitBrain.set("mode","coupling"); $("showBtn").hidden = false; $("showBtn").focus(); } };
+  tick();
+}
+function showResults(){
+  const r = R, b = r.b; stage(2); $("results").hidden = false;
+  $("rNum").textContent = b; $("rWho").textContent = `${who} · nearest biotype`;
+  $("rName").textContent = b===1 ? "Sensory-weighted profile" : "Control-weighted profile";
+  $("rAxis").textContent = fmt(r.axis); $("rGlob").textContent = ord(Math.round(r.gpc));
+  $("rConf").textContent = fmt(r.conf); requestAnimationFrame(()=>{ $("ringV").style.strokeDashoffset = 282.7*(1-Math.max(.03,r.conf)); });
+  const top = M.aglar.map((a,k)=>({a, v:r.push[k]})).sort((p,q)=>Math.abs(q.v)-Math.abs(p.v)).slice(0,2).map(x=>net(x.a)).join(" and ");
+  $("rExplain").className = "explain b"+b;
+  $("rExplain").textContent = (b===1 ? "Relative to its own average, this brain's coupling is stronger in sensory and attention networks and weaker in control and default-mode networks. "
+    : "Relative to its own average, this brain's coupling is stronger in the executive control and default-mode networks, which support reappraisal and self-reflection. ")
+    + `The ${top} networks contributed most to this result. ` + (r.conf<.1 ? "Confidence is low: the profile sits between the two poles and should be read as \"in between\"." : r.conf<.25 ? "Confidence is moderate." : "Confidence is high: the profile is close to the biotype centre.");
+  if (!meBrain){ fan($("fanMe"), true); meBrain = brain($("meCv"), {mode:"coupling", vals:r.u, particles: 60, pad: 24}); }
+  meBrain.set("vals", r.u);
+  const me = $("fanMe").querySelector(".me"), left = FX(r.axis); me.style.left = left+"%"; me.classList.toggle("flip", left>70);
+  $("rows").innerHTML = M.aglar.map((a,k)=>{ const ref = M.referans.map(x=>x.d[k]), lo = Math.min(...ref, r.d[k]), hi = Math.max(...ref, r.d[k]), P = v => ((v-lo)/(hi-lo)*96+2).toFixed(1);
+    return `<div class="row"><span>${net(a)}</span><span class="strip">${ref.map(v=>`<i style="left:${P(v)}%"></i>`).join("")}<em style="left:${P(r.d[k])}%"></em></span><span class="pc">${Math.round(r.pc[k])}</span><span class="note">${word(r.pc[k])}</span></div>`; }).join("");
+  const mx = Math.max(...r.push.map(Math.abs)) || 1;
+  $("whyBars").innerHTML = M.aglar.map((a,k)=>({a,v:r.push[k]})).sort((p,q)=>Math.abs(q.v)-Math.abs(p.v)).map(({a,v})=>{ const w = Math.abs(v)/mx*50;
+    return `<span>${net(a)}</span><span class="bar"><s style="background:${v>0?"var(--b2)":"var(--b1)"};width:${w.toFixed(1)}%;left:${v>0?50:50-w}%"></s></span>`; }).join("");
+  $("results").scrollIntoView({block:"start"});
+}
+/* Treatment pathway: a research hypothesis, not a validated rule.
+   Biotype 2 (control-weighted, more reappraisal/acceptance reported) → therapy that builds on these skills.
+   Biotype 1 (sensory-weighted, relatively weaker control-network coupling) → therapy plus a physician's evaluation of medication.
+   "med" (medication only) is supported by the interface but no profile maps to it in this prototype. */
+const TX = {
+  1: { opt:"both", think:["Turns toward self-blame somewhat more often","Uses reappraisal and positive reframing somewhat less often","Coupling relatively stronger in sensory and attention networks"],
+       ther:["Cognitive behavioural therapy (CBT) with reappraisal skills training","Compassion-focused elements to ease self-blame","Mindfulness and body-based (interoceptive) exercises","Graded exposure to feared situations"] },
+  2: { opt:"ther", think:["Re-evaluates situations from new angles (reappraisal) somewhat more often","Accepts what cannot be changed somewhat more often","Coupling relatively stronger in control and default-mode networks"],
+       ther:["Cognitive behavioural therapy (CBT) with cognitive restructuring","Acceptance and commitment therapy (ACT)","Problem-solving and values-based goal work"] } };
+function showTreat(){
+  stage(3); const t = TX[R.b]; $("treat").hidden = false;
+  document.querySelectorAll(".opt").forEach(o=>o.classList.remove("act"));
+  requestAnimationFrame(()=>document.querySelector(`.opt[data-o=${t.opt}]`).classList.add("act"));
+  const thinking = `<div><h3>Thinking style linked to Biotype ${R.b}</h3><p class="note">Group-level trends in the reference data (exploratory, not significant after correction).</p><ul>${t.think.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+  const therapy = `<div><h3>Suggested therapy elements</h3>${t.ther.map(x=>`<span class="chip">${x}</span>`).join("")}</div>`;
+  let body = "";
+  if (t.opt==="med") body = `<div class="warn">Medication must be determined and monitored under physician supervision.</div>`;
+  if (t.opt==="ther") body = `<div class="tx">${thinking}${therapy}</div>`;
+  if (t.opt==="both") body = `<div class="tx">${thinking}${therapy}</div><div class="warn">The suggested therapy approach and any medication should be discussed with a physician. Medication can only be determined under physician supervision.</div>`;
+  if (R.conf<.1) body += `<p class="note" style="margin-top:14px">Confidence is low for this profile, so this suggestion is even less certain.</p>`;
+  $("txBody").innerHTML = body; $("treat").scrollIntoView({block:"start"});
+}
+async function loadSample(o, name, btns){
+  btns.forEach(b=>b.setAttribute("aria-pressed", b.dataset.k===o.kod));
+  try { const [a,b] = await Promise.all([fetch(o.yapisal),fetch(o.fonksiyonel)].map(p=>p.then(x=>{if(!x.ok) throw new Error(); return x.text();}))); start(a, b, name); }
+  catch { $("err").textContent = "Sample files could not be read."; }
+}
+const files = {SC:null, FC:null};
+async function takeFiles(list){
+  for (const f of list){ const n = f.name.toLowerCase();
+    if (/(^|[^a-z])(sc|yapisal|struct|dti)/.test(n)) files.SC = f; else if (/(^|[^a-z])(fc|fonksiyonel|func|fmri)/.test(n)) files.FC = f; }
+  $("nSC").textContent = files.SC ? files.SC.name : "No file selected"; $("nFC").textContent = files.FC ? files.FC.name : "No file selected";
+  if (files.SC && files.FC) start(await files.SC.text(), await files.FC.text(), "Uploaded brain");
+  else if (list.length && !files.SC && !files.FC) $("err").textContent = "Could not tell from the file name whether it is structural or functional; use the two boxes separately.";
+}
+function assess(){
+  const names = ["Sample A","Sample B","Sample C"], box = $("samples");
+  box.innerHTML = M.ornekler.map((o,i)=>`<button class="btn" type="button" data-k="${o.kod}">${names[i]}</button>`).join("") + `<span class="note">A and B from the two poles, C from the middle</span>`;
+  const btns = [...box.querySelectorAll(".btn")]; btns.forEach((b,i)=>b.addEventListener("click", ()=>loadSample(M.ornekler[i], names[i], btns)));
+  $("fSC").addEventListener("change", e=>{ if(e.target.files[0]){ files.SC=e.target.files[0]; takeFiles([]);} });
+  $("fFC").addEventListener("change", e=>{ if(e.target.files[0]){ files.FC=e.target.files[0]; takeFiles([]);} });
+  const dz = $("drop");
+  dz.addEventListener("dragover", e=>{e.preventDefault(); dz.classList.add("on");});
+  dz.addEventListener("dragleave", ()=>dz.classList.remove("on"));
+  dz.addEventListener("drop", e=>{e.preventDefault(); dz.classList.remove("on"); takeFiles([...e.dataTransfer.files]);});
+  $("showBtn").addEventListener("click", showResults); $("treatBtn").addEventListener("click", showTreat);
+  stage(0);
+}
+
+/* ---------- routing between the landing page and the assessment ---------- */
+function route(){ const h = location.hash.slice(1), a = h==="assess";
+  $("v-home").hidden = a; $("v-assess").hidden = !a;
+  if (a) scrollTo(0,0); else if (h){ const el = document.getElementById(h); if (el) el.scrollIntoView(); } else scrollTo(0,0); }
+addEventListener("hashchange", route);
+
+fetch("model.json").then(r=>r.json()).then(m=>{ M = m; buildEdges(); route(); landing(); assess(); })
+  .catch(()=>{ document.body.insertAdjacentHTML("afterbegin", `<p class="err" style="padding:16px">The model file could not be loaded.</p>`); });
+}
+</script>
+</body>
+</html>
